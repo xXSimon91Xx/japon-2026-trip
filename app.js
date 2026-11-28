@@ -110,6 +110,7 @@ function pintarMapa() {
   }).addTo(mapa);
 
   const COLOR = { base: '#f5c518', 'Ciudad y ocio': '#00c2ff', Naturaleza: '#3ddc84', Cultura: '#f5c518', 'Museos y parques': '#a13dff', spot: '#3ddcff', food: '#ff3b5c', light: '#f5c518' };
+  const ETIQUETA = { base: 'Base', spot: 'Spot', food: 'Comida', light: 'Iluminación' };
   const icono = (color, emoji) => L.divIcon({
     className: '', iconSize: [30, 30], iconAnchor: [15, 15],
     html: `<div style="width:30px;height:30px;border-radius:50%;background:${color};display:grid;place-items:center;font-size:14px;border:2px solid #0b0e14;box-shadow:0 0 12px ${color}88">${emoji}</div>`,
@@ -149,7 +150,7 @@ function pintarMapa() {
   const cats = {};
   puntos.forEach((p) => { if (p.c) cats[p.t] = (cats[p.t] || 0) + 1; });
   $('#mapaLeyenda').innerHTML = Object.entries(cats)
-    .map(([c, n]) => `<span><i style="background:${COLOR[c] || '#7c5cff'}"></i>${esc(c)} (${n})</span>`).join('');
+    .map(([c, n]) => `<span><i style="background:${COLOR[c] || '#7c5cff'}"></i>${esc(ETIQUETA[c] || c)} (${n})</span>`).join('');
 
   // lista ordenada por cercanía a la base de Osaka por defecto
   pintarListaMapa(BASES[0]);
