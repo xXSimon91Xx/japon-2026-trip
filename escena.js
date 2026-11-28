@@ -7,7 +7,10 @@ const REDUCIDO = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOVIL = matchMedia('(max-width: 900px)').matches || (navigator.hardwareConcurrency || 4) < 4;
 
 if (!REDUCIDO && !MOVIL) {
-  iniciar().catch((e) => console.warn('[escena] no se pudo iniciar:', e.message));
+  iniciar().catch((e) => {
+    window.__escenaError = e && e.message ? e.message : String(e);
+    console.warn('[escena] no se pudo iniciar:', window.__escenaError);
+  });
 }
 
 async function iniciar() {
@@ -18,7 +21,7 @@ async function iniciar() {
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.28;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -27,10 +30,39 @@ async function iniciar() {
 
   const cam = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 260);
 
+  // ---------------- texturas PBR (Poly Haven, CC0) ----------------
+  const tl = new THREE.TextureLoader();
+  let texNor = null, texRough = null, texDif = null;
+  try {
+    [texNor, texRough, texDif] = await Promise.all([
+      tl.loadAsync('img/texturas/lacquered_cherry_wood_nor_gl.jpg'),
+      tl.loadAsync('img/texturas/lacquered_cherry_wood_rough.jpg'),
+      tl.loadAsync('img/texturas/lacquered_cherry_wood_diffuse.jpg'),
+    ]);
+    for (const t of [texNor, texRough, texDif]) {
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(4, 4);
+      t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    }
+    texNor.colorSpace = THREE.NoColorSpace;
+    console.log('[escena] texturas', texDif.image ? texDif.image.width + 'x' + texDif.image.height : 'sin imagen');
+  } catch (e) {
+    console.warn('[escena] sin texturas:', e.message);
+  }
+
   // ---------------- suelo ----------------
+  let texSuelo = null;
+  if (texNor) {
+    texSuelo = texNor.clone();
+    texSuelo.repeat.set(26, 26);
+    texSuelo.needsUpdate = true;
+  }
   const suelo = new THREE.Mesh(
     new THREE.CircleGeometry(90, 96),
-    new THREE.MeshStandardMaterial({ color: 0x171d28, roughness: 0.88, metalness: 0.08 })
+    new THREE.MeshStandardMaterial({
+      color: 0x171d28, roughness: 0.9, metalness: 0.06,
+      normalMap: texSuelo, normalScale: new THREE.Vector2(0.25, 0.25),
+    })
   );
   suelo.rotation.x = -Math.PI / 2;
   suelo.receiveShadow = true;
@@ -46,7 +78,11 @@ async function iniciar() {
 
   // ---------------- torii ----------------
   const torii = new THREE.Group();
-  const laca = new THREE.MeshStandardMaterial({ color: 0xa81f38, roughness: 0.42, metalness: 0.18 });
+  const laca = new THREE.MeshStandardMaterial({
+    color: 0xff8f86, roughness: 0.44, metalness: 0.1,
+    map: texDif, normalMap: texNor, roughnessMap: texRough,
+    normalScale: new THREE.Vector2(2.0, 2.0),
+  });
   const negro = new THREE.MeshStandardMaterial({ color: 0x10131a, roughness: 0.55, metalness: 0.35 });
   const piedra = new THREE.MeshStandardMaterial({ color: 0x2b313d, roughness: 0.96, metalness: 0.02 });
 
@@ -131,8 +167,8 @@ async function iniciar() {
   // ---------------- luces ----------------
   escena.add(new THREE.HemisphereLight(0x93a4c4, 0x0a0c11, 0.75));
 
-  const clave = new THREE.DirectionalLight(0xfff1dd, 3.0);
-  clave.position.set(-4, 11, 8);
+  const clave = new THREE.DirectionalLight(0xfff1dd, 3.4);
+  clave.position.set(-7, 7.5, 13);
   clave.castShadow = true;
   clave.shadow.mapSize.set(2048, 2048);
   clave.shadow.camera.near = 1;
@@ -145,8 +181,8 @@ async function iniciar() {
   clave.shadow.normalBias = 0.025;
   escena.add(clave);
 
-  const rimRojo = new THREE.DirectionalLight(0xff3b5c, 2.2);
-  rimRojo.position.set(9, 4, -7);
+  const rimRojo = new THREE.DirectionalLight(0xff3b5c, 3.6);
+  rimRojo.position.set(10, 3.2, -8);
   escena.add(rimRojo);
 
   const rimFrio = new THREE.DirectionalLight(0x7fb0ff, 0.85);
