@@ -1,7 +1,7 @@
 // app.js — render de la web v30
 import {
   ROUTE, BASES, MAPS_DATA, POIS, POI_ORDER, COMIDA_DATA, FIESTA_DATA,
-  VIDEOS, TIPS, CHECK_DATA, BUDGET, BUDGET_EXTRA,
+  VIDEOS, TIPS, CHECK_DATA, BUDGET, BUDGET_EXTRA, CREDITOS,
 } from './datos.js';
 
 const $ = (s, c = document) => c.querySelector(s);
@@ -44,6 +44,7 @@ function pintarRuta() {
   cont.innerHTML = ROUTE.map((r) => {
     const b = baseCercana(...(r.city.includes('TOKIO') ? BASES[1].c : BASES[0].c));
     return `<article class="diacard" data-i="${r.d}" data-ciudad="${esc(r.city)}">
+      ${r.img ? `<div class="fotoWrap"><img class="foto" src="${esc(r.img)}" alt="${esc(r.title)} · ${esc(r.city)}" loading="lazy" decoding="async"></div>` : ''}
       <div class="top"><span class="n">DÍA ${String(r.d).padStart(2, '0')}</span><span class="f">${esc(r.fecha)}</span></div>
       <div class="kicker" style="margin:0;color:var(--yellow)">${esc(r.city)}</div>
       <h3>${esc(r.title)}${r.badge ? ` <span class="tag p">${esc(r.badge)}</span>` : ''}</h3>
@@ -103,8 +104,9 @@ function pintarMapa() {
     return;
   }
   mapa = L.map('mapaCaja', { scrollWheelZoom: true, zoomControl: true }).setView([35.2, 136.4], 7);
-  capa = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap', maxZoom: 19,
+  // Esri World Street Map: aspecto de mapa de calles claro, sin API key ni marca de agua
+  capa = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; OpenStreetMap', maxZoom: 19,
   }).addTo(mapa);
 
   const COLOR = { base: '#f5c518', 'Ciudad y ocio': '#00c2ff', Naturaleza: '#3ddc84', Cultura: '#f5c518', 'Museos y parques': '#a13dff', spot: '#3ddcff', food: '#ff3b5c', light: '#f5c518' };
@@ -205,6 +207,8 @@ function pintarVideos() {
         <p>${esc(v.hook || '')}</p>
         <div class="meta">
           ${v.c ? `<span class="tag p">${esc(v.c)}</span>` : ''}
+          ${v.h ? `<span class="tag">${esc(v.h)}</span>` : ''}
+          ${v.y ? `<a class="tag" style="text-decoration:none;color:var(--cyan)" href="${esc(v.y)}" target="_blank" rel="noopener">▶ Ver uno parecido</a>` : ''}
           ${v.lat ? botonMaps(mapsDir([v.lat, v.lng], baseCercana(v.lat, v.lng).c, 'transit')) : ''}
           <label class="tag" style="cursor:pointer;display:inline-flex;gap:8px;align-items:center;min-height:44px">
             <input type="checkbox" ${ok ? 'checked' : ''} style="width:20px;height:20px;accent-color:var(--green)"> Grabado
@@ -352,6 +356,19 @@ function arreglarHash() {
   setTimeout(ir, 700);
 }
 
+function pintarCreditos() {
+  const cont = $('#footDatos');
+  if (!cont) return;
+  const filas = Object.entries(CREDITOS)
+    .map(([k, v]) => `<li>${esc(k)} — ${esc(v.autor || 'anónimo')} · ${esc(v.licencia || '')} · ${esc(v.fuente || '')}</li>`)
+    .join('');
+  cont.innerHTML = `Datos verificados el 28-nov-2026 ·
+    <details style="display:inline-block;margin-left:8px">
+      <summary style="cursor:pointer;display:inline">Fotos (${Object.keys(CREDITOS).length})</summary>
+      <ul style="font-size:15px;margin:8px 0 0;padding-left:18px;max-width:70ch">${filas}</ul>
+    </details>`;
+}
+
 // ---------------------------------------------------------------- INIT
 document.body.classList.remove('nojs');
 pintarRuta();
@@ -364,5 +381,6 @@ pintarChecklist();
 montarCumple();
 montarTema();
 montarNav();
+pintarCreditos();
 arreglarHash();
 console.log('[app v30] listo ·', ROUTE.length, 'días ·', CHECK_DATA.reduce((a, g) => a + g[1].length, 0), 'ítems de checklist');

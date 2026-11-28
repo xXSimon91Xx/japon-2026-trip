@@ -120,6 +120,9 @@ html[data-tema="dia"] #hero::before{
 #hero .lead{font-size:clamp(17px,1.35vw,24px);max-width:60ch;color:var(--ink)}
 #hero .lead b{color:var(--yellow);font-weight:500}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.vuelos{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--f-mono);font-size:15px;color:var(--muted);margin-top:4px}
+.vuelos b{color:var(--yellow);font-weight:500;letter-spacing:.1em}
+.vuelos code{font-family:var(--f-mono);color:var(--ink);background:var(--panel);padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
 .btn{
   display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;
   text-decoration:none;font-weight:500;border:1px solid var(--line);background:transparent;
@@ -168,6 +171,15 @@ html[data-tema="dia"] #hero::before{
   background:linear-gradient(180deg,var(--panel),transparent);
   display:flex;flex-direction:column;gap:10px;min-height:330px
 }
+.diacard .fotoWrap{position:relative;margin:0 0 8px;border-radius:10px;overflow:hidden;
+  border:1px solid var(--line);background:#161b26}
+.diacard .foto{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;
+  filter:saturate(.94) brightness(.92);transition:transform .5s ease}
+.diacard:hover .foto{transform:scale(1.03)}
+.diacard .fotoWrap::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;
+  background:linear-gradient(180deg,transparent,rgba(11,14,20,.55) 70%,rgba(11,14,20,.9));pointer-events:none}
+html[data-tema="dia"] .diacard .fotoWrap::after{
+  background:linear-gradient(180deg,transparent,rgba(244,239,230,.35) 70%,rgba(244,239,230,.75))}
 .diacard .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--f-mono);font-size:15px}
 .diacard .top .n{color:var(--accent);font-weight:500}
 .diacard .top .f{color:var(--muted)}
@@ -181,9 +193,9 @@ html[data-tema="dia"] #hero::before{
 
 /* ============ MAPA ============ */
 #mapaCaja{height:clamp(420px,62vh,760px);border-radius:var(--r);border:1px solid var(--line);z-index:1}
-html[data-tema="noche"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.92) saturate(.7)}
-.leaflet-container{background:var(--bg2);font-family:var(--f-body)}
-.leaflet-control-attribution{font-size:12px!important;background:color-mix(in srgb,var(--bg) 80%,transparent)!important;color:var(--muted)!important}
+/* mapa claro tipo Google Maps en los dos temas (pedido de Simon) */
+.leaflet-container{background:#eef1f4;font-family:var(--f-body)}
+.leaflet-control-attribution{font-size:12px!important;background:rgba(255,255,255,.85)!important;color:#3a4350!important}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .btns button{
   min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
@@ -267,6 +279,8 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   h1{font-size:clamp(52px,18vw,120px)}
   .stats{grid-template-columns:repeat(2,1fr)}
   section{padding:44px 0}
+  .diacard.activa{box-shadow:none}
+  .diacard{flex:0 0 88vw}
 }
 @media (min-width:2560px){
   :root{--wrap:min(94vw,3400px)}
@@ -317,6 +331,10 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
       <div class="ctas">
         <a class="btn prim" href="#ruta">Ver la ruta día a día →</a>
         <a class="btn ghost" href="#checklist">Lo que falta por reservar</a>
+      </div>
+      <div class="vuelos">
+        <span>✈️ <b>IDA</b> BCN 11:20 (9-dic) → KIX 18:40 (10-dic) · <code>QJ8B3P</code></span>
+        <span>✈️ <b>VUELTA</b> NRT 19:00 (30-dic) → BCN 08:35 (1-ene) · escala 26 h Shenzhen</span>
       </div>
       <div class="stats">
         <div><b>21</b><span>días</span></div>
