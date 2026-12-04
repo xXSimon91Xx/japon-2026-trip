@@ -352,7 +352,7 @@ function tramosDelDia(d) {
     if (!c1 || !c2) continue;
     const km = haversine(c1, c2) / 1000;
     const modo = km < 1.6 ? 'walking' : (cfg.modo || 'transit');
-    const vel = km > 100 ? 180 : 22; // shinkansen vs metro/urbano
+    const vel = km > 150 ? 180 : km > 30 ? 90 : 22; // shinkansen / expreso / urbano
     const min = modo === 'walking' ? Math.max(3, Math.round((km / 4.6) * 60)) : Math.round((km / vel) * 60) + 8;
     out.push({
       de: ANCLA_NOMBRE[claves[i]] || claves[i],
@@ -468,7 +468,14 @@ function catalogo() {
     out.push({ n: t.n, d: `${t.zona || t.ciudad} · ${t.que || ''}`, c: t.c, cat: (tipos.includes('friki') || tipos.includes('cartas')) ? 'friki' : 'tienda' });
   });
   STREAMERS.forEach((x) => { if (x.c) out.push({ n: x.n, d: x.que || '', c: x.c, cat: 'spot' }); });
-  return out.filter((x) => x.c);
+  const vistos = new Set();
+  return out.filter((x) => {
+    if (!x.c) return false;
+    const k = `${x.n}|${x.c[0].toFixed(4)},${x.c[1].toFixed(4)}`;
+    if (vistos.has(k)) return false;
+    vistos.add(k);
+    return true;
+  });
 }
 function iconoMapa(color, emoji, num) {
   if (num) {
@@ -550,19 +557,40 @@ function pintarMapa() {
   pintarPuntos();
   pintarListaMapa(BASES[0]);
 }
-function dibujarDia(d, mover = true) {
+const osrmCache = new Map();
+async function osrm(a, b) {
+  const k = `${a[0]},${a[1]};${b[0]},${b[1]}`;
+  if (osrmCache.has(k)) return osrmCache.get(k);
+  try {
+    const r = await fetch(`https://router.project-osrm.org/route/v1/foot/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`);
+    const j = await r.json();
+    const c = j.routes && j.routes[0] && j.routes[0].geometry && j.routes[0].geometry.coordinates;
+    if (!c || !c.length) return null;
+    const linea = c.map(([lng, lat]) => [lat, lng]);
+    osrmCache.set(k, linea);
+    return linea;
+  } catch { return null; }
+}
+async function dibujarDia(d, mover = true) {
   if (!mapa || !capaRuta) return;
   capaRuta.clearLayers();
   const pts = puntosDelDia(d);
   if (!pts.length) return;
   const cfg = RUTA_DIA[d] || {};
   const col = cfg.modo === 'walking' ? '#3ddc84' : '#ff3b5c';
-  L.polyline(pts, { color: '#ffffff', weight: 9, opacity: 0.85, lineCap: 'round', lineJoin: 'round' }).addTo(capaRuta);
-  L.polyline(pts, { color: col, weight: 5, opacity: 0.95, lineCap: 'round', lineJoin: 'round' }).addTo(capaRuta);
+  // un trazo por tramo: por calles (OSRM) si es urbano, recto si es interurbano
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    const km = haversine(a, b) / 1000;
+    const linea = km <= 40 ? ((await osrm(a, b)) || [a, b]) : [a, b];
+    L.polyline(linea, { color: '#ffffff', weight: 9, opacity: 0.85, lineCap: 'round', lineJoin: 'round' }).addTo(capaRuta);
+    L.polyline(linea, { color: col, weight: 5, opacity: 0.95, lineCap: 'round', lineJoin: 'round' }).addTo(capaRuta);
+  }
   pts.forEach((x, i) => {
     L.marker(x, { icon: iconoMapa(col, '•', i + 1), title: `Parada ${i + 1} del día ${d}` }).addTo(capaRuta)
       .bindPopup(`<b>Día ${d} · parada ${i + 1}</b><br>${esc(ROUTE[d - 1].fecha)}<br><a href="${mapsDir(x, pts[0], cfg.modo || 'transit')}" target="_blank" rel="noopener">Ruta desde la salida</a>`);
   });
+  pintarListaDia(d);
   if (mover) {
     mapa.flyToBounds(L.latLngBounds(pts).pad(0.25), { duration: 0.8 });
     const sel = $('#mapaDia'); if (sel) sel.value = String(d);
@@ -574,6 +602,22 @@ function verDiaEnMapa(d) {
   LS.set('jp_dia', d);
   pintarHoy();
   dibujarDia(d, true);
+}
+function pintarListaDia(d) {
+  const cfg = RUTA_DIA[d] || {};
+  const claves = [cfg.origen, ...(cfg.paradas || []), cfg.destino];
+  const cont = $('#mapaLista');
+  if (!cont) return;
+  cont.innerHTML = `<div style="grid-column:1/-1;font-family:var(--f-mono);font-size:15px;letter-spacing:.12em;color:var(--yellow)">PARADAS DEL DÍA ${d} · ${esc(ROUTE[d - 1].fecha)}</div>` +
+    claves.map((k, i) => {
+      const c = ancla(k);
+      const base = c ? baseCercana(...c) : BASES[0];
+      return `<article class="card"><div class="cuerpo">
+        <h3>${i + 1}. ${esc(ANCLA_NOMBRE[k] || k)}</h3>
+        <p>${esc(ROUTE[d - 1].title)}</p>
+        <div class="meta">${c ? botonMaps(mapsDir(c, base.c, 'transit'), 'Cómo llegar') : ''}</div>
+      </div></article>`;
+    }).join('');
 }
 function pintarListaMapa(base) {
   const items = catalogo()
