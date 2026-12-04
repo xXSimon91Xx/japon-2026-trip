@@ -3,6 +3,11 @@
 // un único enlace de Google Maps con la ruta entera del día.
 
 export const ANCLAS = {
+  amerikamura: [34.6711, 135.4982],
+  horie: [34.6716, 135.4956],
+  koenji: [35.7048, 139.6497],
+  nipponbashi: [34.6590, 135.5060],
+  shinjukuCumple: [35.6938, 139.7034],
   kix:        [34.4326, 135.2325],
   namba:      [34.6667, 135.5000],
   shinosaka:  [34.7335, 135.5003],
@@ -41,23 +46,23 @@ export const ANCLAS = {
 export const RUTA_DIA = {
   1:  { modo: 'transit', origen: 'kix',   destino: 'namba',      paradas: ['dotonbori'], tickets: [] },
   2:  { modo: 'walking', origen: 'base',  destino: 'hozenji',    paradas: ['kuromon', 'umedaSky'],
-        tickets: [{ t: 'Cena cumple 20:00 · Matsusakagyu', u: 'https://s.tabelog.com/en/osaka/A2701/A270202/27012741' }] },
+        tickets: [{ t: 'Cena especial 20:00', u: '#checklist' }] },
   3:  { modo: 'transit', origen: 'kix',   destino: 'base',       paradas: ['namba'], tickets: [{ t: 'Karaoke Kan 6 pax', u: 'https://www.karaokekan.jp/' }] },
   4:  { modo: 'transit', origen: 'base',  destino: 'gion',       paradas: ['fushimi'], tickets: [] },
   5:  { modo: 'transit', origen: 'base',  destino: 'kinkakuji',  paradas: ['arashiyama'], tickets: [] },
   6:  { modo: 'transit', origen: 'base',  destino: 'nara',       paradas: [], tickets: [] },
   7:  { modo: 'transit', origen: 'base',  destino: 'shinsekai',  paradas: ['castillo'], tickets: [] },
-  8:  { modo: 'transit', origen: 'base',  destino: 'usj',        paradas: [], tickets: [{ t: 'USJ + Express (timed entry)', u: 'https://www.usj.co.jp/web/en/us' }] },
+  8:  { modo: 'transit', origen: 'base',  destino: 'usj',        paradas: [], tickets: [{ t: 'USJ + Express', u: 'https://www.usj.co.jp/web/en/us' }] },
   9:  { modo: 'transit', origen: 'base',  destino: 'kaiyukan',   paradas: [], tickets: [] },
-  10: { modo: 'transit', origen: 'base',  destino: 'midosuji',   paradas: ['umedaSky'], tickets: [] },
-  11: { modo: 'transit', origen: 'base',  destino: 'baseTokio',  paradas: ['shinosaka', 'tokyoSt'],
-        tickets: [{ t: 'Shinkansen 10:00 · SmartEX', u: 'https://smart-ex.jp/en/' }] },
-  12: { modo: 'transit', origen: 'baseTokio', destino: 'shibuyaSky', paradas: ['shibuya'], tickets: [] },
-  13: { modo: 'transit', origen: 'baseTokio', destino: 'shinjuku', paradas: [], tickets: [] },
-  14: { modo: 'transit', origen: 'baseTokio', destino: 'akihabara', paradas: [], tickets: [] },
-  15: { modo: 'transit', origen: 'baseTokio', destino: 'asakusa',  paradas: [], tickets: [] },
+  10: { modo: 'transit', origen: 'base',  destino: 'nipponbashi',paradas: ['kuromon'], tickets: [] },
+  11: { modo: 'transit', origen: 'base',  destino: 'horie',      paradas: ['amerikamura'], tickets: [] },
+  12: { modo: 'transit', origen: 'base',  destino: 'midosuji', paradas: [], tickets: [] },
+  13: { modo: 'transit', origen: 'base',  destino: 'baseTokio',  paradas: ['shinosaka', 'tokyoSt'],
+        tickets: [{ t: 'Nozomi 22 dic · SmartEX', u: 'https://smart-ex.jp/en/' }] },
+  14: { modo: 'transit', origen: 'baseTokio', destino: 'shibuyaSky', paradas: ['harajuku'], tickets: [] },
+  15: { modo: 'transit', origen: 'baseTokio', destino: 'akihabara', paradas: ['asakusa'], tickets: [] },
   16: { modo: 'transit', origen: 'baseTokio', destino: 'odaiba',  paradas: ['teamlab'], tickets: [{ t: 'teamLab Borderless', u: 'https://www.teamlab.art/e/tokyo/' }] },
-  17: { modo: 'transit', origen: 'baseTokio', destino: 'harajuku', paradas: ['shimokita'], tickets: [] },
+  17: { modo: 'transit', origen: 'baseTokio', destino: 'koenji',  paradas: ['shimokita'], tickets: [] },
   18: { modo: 'transit', origen: 'baseTokio', destino: 'ginza',   paradas: ['tsukiji'], tickets: [] },
   19: { modo: 'transit', origen: 'baseTokio', destino: 'shinjuku', paradas: [], tickets: [] },
   20: { modo: 'transit', origen: 'baseTokio', destino: 'donki',   paradas: [], tickets: [] },
@@ -223,6 +228,10 @@ export const AVISOS = [
 
 // Nombre legible de cada ancla (para los tramos del día)
 export const ANCLA_NOMBRE = {
+ "nipponbashi": "Nipponbashi",
+ "koenji": "Koenji",
+ "horie": "Horie",
+ "amerikamura": "Ame-mura",
  "kix": "Aeropuerto KIX",
  "namba": "Namba",
  "shinosaka": "Shin-Osaka",
@@ -257,4 +266,70 @@ export const ANCLA_NOMBRE = {
  "donki": "Don Quijote",
  "base": "Casa Osaka",
  "baseTokio": "Casa Tokio"
+};
+
+// Paso a paso por día: «somos tontos, solo seguir»
+export const PASOS = {
+ "1": [
+  {
+   "i": "🛬",
+   "t": "Al salir de la aduana sigue las flechas de «Train» (Nankai). Está en la planta 2 del edificio de llegadas."
+  },
+  {
+   "i": "🎫",
+   "t": "Compra en la máquina el billete Nankai a Namba: 970¥. Si ya tienes ICOCA, pásala y listo."
+  },
+  {
+   "i": "🚆",
+   "t": "Tren Nankai línea Namba, dirección Namba. ~45 min. Bájate en la última parada (Namba)."
+  },
+  {
+   "i": "🚶",
+   "t": "Sal por la salida norte y camina 12 min hasta Kōzu 3-12-30. Lleva Maps abierto con la ruta del día."
+  },
+  {
+   "i": "🧳",
+   "t": "Con maleta grande: taxi desde Namba ~1.200¥ (5 min) o consigna en la estación."
+  }
+ ],
+ "2": [
+  {
+   "i": "🥐",
+   "t": "8:30 — sal de casa y camina 10 min a Kuromon Ichiba. Desayuno: uni, wagyu a la plancha, fresas."
+  },
+  {
+   "i": "🥞",
+   "t": "11:00 — Okonomiyaki Mizuno (Dotonbori). Walk-in: llega antes de las 11 o espera 40 min."
+  },
+  {
+   "i": "🚇",
+   "t": "Metro Midosuji Namba → Umeda (5 min, 240¥). Sube a Umeda Sky a las 16:00 para el atardecer (16:50)."
+  },
+  {
+   "i": "🍽️",
+   "t": "20:00 — Cena especial de cumple en Hozenji Yokocho (2 pax). Mira la ficha del día en Reservas."
+  },
+  {
+   "i": "🏮",
+   "t": "Después: paseo por Hozenji Yokocho y vuelta andando a casa (15 min)."
+  }
+ ],
+ "3": [
+  {
+   "i": "✈️",
+   "t": "Los 4 aterrizan en KIX a las 12:00. Quedamos en Namba a las 14:30 (salida norte)."
+  },
+  {
+   "i": "🚆",
+   "t": "Simon y Marc: Nankai desde Namba a KIX 11:30 para recibirles (45 min)."
+  },
+  {
+   "i": "🏠",
+   "t": "Dejar maletas en casa y bajar a comer a Namba."
+  },
+  {
+   "i": "🎤",
+   "t": "22:00 — Karaoke Kan Namba, sala de 6. Cuesta 1.500¥/2h por persona."
+  }
+ ]
 };

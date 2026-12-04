@@ -3,7 +3,7 @@ import {
   ROUTE, BASES, MAPS_DATA, POIS, POI_ORDER, COMIDA_DATA, FIESTA_DATA,
   VIDEOS, TIPS, CHECK_DATA, BUDGET, BUDGET_EXTRA, CREDITOS,
 } from './datos.js';
-import { RUTA_DIA, ANCLAS, ANCLA_NOMBRE, TIENDAS, DIRECTOS, STREAMERS, ZONA_IMG, CREDITOS_ZONAS, AVISOS } from './datos-plan.js';
+import { RUTA_DIA, ANCLAS, ANCLA_NOMBRE, TIENDAS, DIRECTOS, STREAMERS, ZONA_IMG, CREDITOS_ZONAS, AVISOS, PASOS } from './datos-plan.js';
 
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -449,6 +449,10 @@ function pintarHoy() {
         ${t.ticket ? `<a class="btn ghost mini" href="${esc(t.ticket.u)}" target="_blank" rel="noopener">🎫 ${esc(t.ticket.t)}</a>` : ''}
       </div>`).join('')}
     </div>
+    ${(PASOS[d] || []).length ? `<div class="pasos">
+      <b class="tt">PASO A PASO</b>
+      <ol>${PASOS[d].map((p) => `<li><span class="ic">${p.i || '•'}</span><span>${esc(p.t)}</span></li>`).join('')}</ol>
+    </div>` : ''}
     <div class="hoyBtns">
       ${url ? `<a class="btn prim" href="${esc(url)}" target="_blank" rel="noopener">🧭 Ruta del día en Google Maps</a>` : ''}
       ${(cfg.tickets || []).map((t) => `<a class="btn ghost" href="${esc(t.u)}" target="_blank" rel="noopener">🎫 ${esc(t.t)}</a>`).join('')}
@@ -588,7 +592,7 @@ function pintarMapa() {
   if (sel) {
     sel.innerHTML = '<option value="">Ruta de un día…</option>' +
       ROUTE.map((r) => `<option value="${r.d}">Día ${r.d} · ${esc(r.fecha)} · ${esc(r.title)}</option>`).join('');
-    sel.addEventListener('change', () => { if (sel.value) dibujarDia(Number(sel.value), false); else capaRuta.clearLayers(); });
+    sel.addEventListener('change', () => { if (sel.value) dibujarDia(Number(sel.value), true); else capaRuta.clearLayers(); });
   }
 
   $('#mapaLeyenda').innerHTML = orden.filter((k) => k !== 'todo' && cuenta[k])
