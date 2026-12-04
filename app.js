@@ -336,8 +336,8 @@ function diaSeleccionado() {
   if (Number.isInteger(guardado) && guardado >= 1 && guardado <= ROUTE.length) return guardado;
   return Math.min(Math.max(DIA_DE, 1), ROUTE.length);
 }
-function textoEstado() {
-  if (DIA_DE < 1) return `Faltan ${1 - DIA_DE} día${1 - DIA_DE === 1 ? '' : 's'} para el viaje · preview del día 1`;
+function textoEstado(d) {
+  if (DIA_DE < 1) return `Faltan ${1 - DIA_DE} día${1 - DIA_DE === 1 ? '' : 's'} para el viaje · viendo el día ${d}`;
   if (DIA_DE > ROUTE.length) return 'Viaje terminado · repasa los días';
   return `Hoy es el día ${DIA_DE} de ${ROUTE.length}`;
 }
@@ -354,7 +354,7 @@ function pintarHoy() {
       <div class="hoyDia">${String(r.d).padStart(2, '0')}</div>
       <div class="hoyMeta">
         <span class="c">${esc(r.city)}</span>
-        <span class="f">${esc(r.fecha)} · ${esc(textoEstado())}</span>
+        <span class="f">${esc(r.fecha)} · ${esc(textoEstado(r.d))}</span>
       </div>
       <div class="hoyNav">
         <button id="hoyPrev" aria-label="Día anterior">‹</button>
