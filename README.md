@@ -1,32 +1,51 @@
-# Japon 2026 — Proyecto Definitivo
+# Japón 2026 — LA WEB (única fuente de verdad)
 
-> **9 dic 2026 → 1 ene 2027** — 6 amigos — Osaka → Kyoto → Nara → Tokio
+> **10–30 dic 2026 · 6 amigos · Osaka + Tokio** · https://xxsimon91xx.github.io/japon-2026-trip/
 
-## Archivos principales
+El Excel está **retirado**: todo vive en la web. Los `.xlsx` antiguos están en `anteriores/`
+solo como archivo histórico. Si un dato no está en la web, no existe.
 
-- **JAPON_DEFINITIVO_v3_PREMIUM.xlsx** ← **USAR ESTE** — 11 hojas, dashboard premium, 48KB — Edición v3 con NAVIDAD + CUMPLE
-- `JAPON_DEFINITIVO_v2_backup.xlsx` — backup v2 (45KB)
-- `Japon-Definitivo-2026.md` — nota vault maestra (changelog)
-- `spots_filables_japon_dic2026.md` — investigación 6 spots con direcciones/precios
+## Qué hace
 
-## Estructura Excel v3 PREMIUM
+- **HOY** — detecta el día del viaje y muestra el plan con un botón que abre la ruta completa
+  del día en Google Maps (`origin` + paradas + `travelmode`).
+- **Ruta** — 21 días en carrusel horizontal, cada uno con su ruta de 1 clic y sus tickets.
+- **Mapa** — filtros por categoría (casas, ruta, comida, fiesta, ropa, friki, luces, ideas) y
+  selector de día que dibuja la ruta con paradas numeradas.
+- **Comida / Fiesta / Tiendas** — fichas con precio, horario y ruta desde la base.
+- **Buscador** global (atajo `/`) sobre días, sitios, tiendas, comida y reservas.
+- **Reservas** — checklist con enlaces de compra; **Cumple** — candado con hash.
 
-- `00 DASHBOARD` — KPI + navegación con hipervínculos + timeline visual
-- `01 PORTADA` — vuelos PNR QJ8B3P + bases
-- `02 NAVIDAD 2026` — iluminaciones Shibuya Blue Cave / Midosuji
-- `03 CUMPLE MARC` — 10 dic timeline + regalos + fiesta
-- `04 RUTA DIA A DIA` — 21 días con video ideas
-- `05 LOGISTICA` — Shinkansen + WiFi + Ray-Ban
-- `06 SPOTS FILM` — 12 spots
-- `07 COMIDA VIRAL` — checklist
-- `08 YOUTUBE IDEAS` — 15+ virales
-- `09 PRESUPUESTO` — detalle 6 pax
-- `10 CHECKLIST` — reservas
+## Archivos
 
-## Estado 24/7
+| Archivo | Qué es |
+|---|---|
+| `index.html` | estructura + CSS (sin build, sin framework) |
+| `app.js` | render, mapa, HOY, buscador (módulo ES) |
+| `datos.js` | ruta, comidas, fiesta, vídeos, presupuesto, checklist |
+| `datos-plan.js` | ruta de 1 clic por día, anclas de coordenadas, tiendas |
+| `escena.js` | hero 3D (torii) con fallback a póster |
+| `img/` | fotos optimizadas (1100 px, q76) |
 
-- Cron 4h: Mejora Infinita Excel (Telegram)
-- Cron 12h: Kanban Refill
-- Kanban 6 tareas READY (researcher/builder)
+## Local
 
-Actualizado: 28 ago 2026 — Hermes Agent
+```bash
+python -m http.server 8899 --bind 127.0.0.1
+# http://127.0.0.1:8899
+```
+
+## Publicar
+
+```bash
+TOKEN=$(gh auth token)
+GIT_TERMINAL_PROMPT=0 git push "https://x-access-token:${TOKEN}@github.com/xXSimon91Xx/japon-2026-trip.git" main
+```
+
+Pages tarda ~45 s. Verificar **lo servido**, no el repo:
+`curl -s https://xxsimon91xx.github.io/japon-2026-trip/index.html | grep -c "<algo nuevo>"`.
+
+## Datos del viaje
+
+Dos PNR: **QJ8B3P** (Simon + Marc, salen 9-dic, llegan 10-dic) y **QWKX47** (los otros 4,
+salen 11-dic, llegan 12-dic). Vuelta 30-dic NRT 19:00, escala 26 h en Shenzhen.
+Base Osaka: Shimanouchi 1-13-19 (10-20 dic). Base Tokio: Nishi-Shinjuku (20-30 dic).

@@ -293,9 +293,74 @@ html[data-tema="dia"] .diacard .fotoWrap::after{
 footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--muted);font-size:15px}
 footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 
+/* ============ PROGRESO DE LECTURA ============ */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--yellow));z-index:70;pointer-events:none}
+
+/* ============ HOY ============ */
+#hoy .hoy{display:grid;gap:14px;border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(16px,2vw,30px);position:relative;overflow:hidden;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--red) 12%,transparent),transparent 62%),var(--panel)}
+#hoy .hoy::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--yellow) 20%,transparent),transparent 70%);pointer-events:none}
+.hoyTop{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;position:relative;z-index:1}
+.hoyDia{font-family:var(--f-display);font-size:clamp(42px,5vw,86px);line-height:.85;font-weight:800}
+.hoyMeta{display:flex;flex-direction:column;gap:4px}
+.hoyMeta .c{font-family:var(--f-mono);font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow)}
+.hoyMeta .f{font-family:var(--f-mono);font-size:15px;color:var(--muted)}
+.hoyNav{display:flex;gap:8px;align-items:center;margin-left:auto}
+.hoyNav button{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:18px;color:inherit}
+.hoyNav button:hover{border-color:var(--accent);color:var(--accent)}
+.hoyProg{font-family:var(--f-mono);font-size:15px;color:var(--muted);white-space:nowrap}
+.hoySlots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px;position:relative;z-index:1}
+.hoySlots>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--bg) 62%,transparent)}
+.hoySlots b{display:block;font-family:var(--f-mono);font-size:15px;letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+.hoySlots p{margin:0;font-size:15px}
+.hoyBtns{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+
+/* ============ CHIPS / FILTROS ============ */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;
+  font-family:var(--f-mono);font-size:15px;letter-spacing:.04em;color:inherit;
+  transition:border-color .2s,color .2s,background .2s}
+.chips button:hover{border-color:var(--accent)}
+.chips button.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.chips .n{opacity:.6;margin-left:6px}
+
+/* ============ BUSCADOR ============ */
+#buscarWrap{position:relative;flex:0 0 auto}
+#buscar{width:clamp(118px,12vw,190px);min-height:44px;padding:8px 12px 8px 34px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:15px;transition:width .2s}
+#buscar:focus{outline:none;border-color:var(--accent);width:clamp(150px,20vw,280px)}
+#buscarWrap::before{content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--muted);pointer-events:none}
+#buscarRes{position:absolute;left:0;top:calc(100% + 8px);width:min(420px,86vw);max-height:60vh;overflow:auto;
+  background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px;display:none;z-index:80;
+  box-shadow:0 24px 60px -24px #000}
+#buscarRes.on{display:block}
+#buscarRes a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px;color:inherit}
+#buscarRes a:hover,#buscarRes a:focus{background:var(--panel)}
+#buscarRes small{display:block;color:var(--muted);font-size:15px}
+
+/* ============ TIENDAS ============ */
+#tiendas .tipo{font-family:var(--f-mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow)}
+#tiendas .jp{font-family:var(--f-mono);font-size:15px;color:var(--muted)}
+#tiendas .dir{font-size:15px;color:var(--muted)}
+#tiendas .card.dest{cursor:pointer;transition:border-color .2s,transform .2s}
+#tiendas .card.dest:hover{border-color:var(--accent)}
+
+/* ============ REVEAL + DESTACADO ============ */
+.aparece{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.aparece.in{opacity:1;transform:none}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 3px var(--accent)}}
+
 /* ============ RESPONSIVE ============ */
 @media (max-width:980px){
-  #navlinks{justify-content:flex-start}
+  #nav{flex-wrap:wrap;row-gap:4px;padding-block:8px}
+  #nav .marca{order:1}
+  #buscarWrap{order:2;margin-left:auto}
+  #btnTema{order:3}
+  #navlinks{order:4;flex:1 1 100%;flex-wrap:wrap;justify-content:flex-start;overflow:visible;gap:2px}
+  #navlinks a{padding:8px 11px;min-height:44px}
   .diacard{flex:0 0 min(86vw,420px)}
   #ruta .rail{position:relative;top:auto;z-index:1}
   #ruta .rail .barra{display:none}
@@ -328,6 +393,7 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 </style>
 </head>
 <body class="nojs">
+<div id="prog" aria-hidden="true"></div>
 <a class="skip" href="#main">Saltar al contenido</a>
 
 <canvas id="escena" aria-hidden="true"></canvas>
@@ -335,15 +401,21 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 <header id="nav">
   <a class="marca" href="#hero">日本 <b>2026</b> <span>· Japón</span></a>
   <nav id="navlinks" aria-label="Secciones">
+    <a href="#hoy">Hoy</a>
     <a href="#ruta">Ruta</a>
     <a href="#mapa">Mapa</a>
     <a href="#comida">Comida</a>
+    <a href="#tiendas">Tiendas</a>
     <a href="#fiesta">Fiesta</a>
     <a href="#videos">Vídeos</a>
-    <a href="#presupuesto">Presupuesto</a>
+    <a href="#presupuesto">Dinero</a>
     <a href="#checklist">Reservas</a>
     <a href="#cumple">Cumple</a>
   </nav>
+  <div id="buscarWrap">
+    <input id="buscar" type="search" placeholder="Buscar sitio, tienda, comida…" aria-label="Buscar en toda la web" autocomplete="off">
+    <div id="buscarRes" role="listbox" aria-label="Resultados"></div>
+  </div>
   <button id="btnTema" title="Cambiar tema" aria-label="Cambiar entre tema día y noche">◐</button>
 </header>
 
@@ -357,7 +429,7 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         La ruta hora a hora, las reservas que caducan, y un botón en cada parada que te abre
         <b>Google Maps con la ruta puesta</b>.</p>
       <div class="ctas">
-        <a class="btn prim" href="#ruta">Ver la ruta día a día →</a>
+        <a class="btn prim" href="#hoy">¿Qué toca hoy? →</a>
         <a class="btn ghost" href="#checklist">Lo que falta por reservar</a>
       </div>
       <div class="vuelos">
@@ -371,6 +443,19 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         <div><b>2</b><span>bases</span></div>
         <div><b>720 €</b><span>ruta + libres</span></div>
       </div>
+    </div>
+  </section>
+
+  <section id="hoy">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="kicker">00 — Ahora</p>
+          <h2>Qué toca hoy</h2>
+          <p class="sub">Entra, mira el día y dale a un botón: la ruta entera del día en Google Maps, con paradas y transporte. Antes de salir te dice cuánto falta; durante el viaje se pone solo en el día que es.</p>
+        </div>
+      </div>
+      <div class="hoy aparece" id="hoyCaja" aria-live="polite"></div>
     </div>
   </section>
 
@@ -406,6 +491,11 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         </div>
       </div>
       <div class="btns" id="mapaCiudades"></div>
+      <div class="chips" id="mapaFiltros"></div>
+      <div class="chips" style="align-items:center">
+        <select id="mapaDia" aria-label="Ver la ruta de un día en el mapa" style="min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:15px;max-width:100%"></select>
+        <span class="tag">Ruta del día dibujada en el mapa</span>
+      </div>
       <div class="leyenda" id="mapaLeyenda" style="margin:0 0 12px"></div>
       <div id="mapaCaja"></div>
       <div class="rejilla" id="mapaLista" style="margin-top:18px"></div>
@@ -425,11 +515,26 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
     </div>
   </section>
 
+  <section id="tiendas">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="kicker">04 — Tiendas</p>
+          <h2>Ropa, vintage y friki</h2>
+          <p class="sub">Solo lo que no se compra en España: marcas japonesas, vintage de verdad, retro y cartas. Cada ficha con dirección, horario, precio y ruta desde tu casa.</p>
+        </div>
+        <div id="tiendasCuenta" class="kicker">0 tiendas</div>
+      </div>
+      <div class="chips" id="tiendasFiltros"></div>
+      <div class="rejilla" id="tiendasLista"></div>
+    </div>
+  </section>
+
   <section id="fiesta">
     <div class="wrap">
       <div class="head">
         <div>
-          <p class="kicker">04 — Noche</p>
+          <p class="kicker">05 — Noche</p>
           <h2>Bares, karaoke y ciber</h2>
           <p class="sub">Lo que está abierto cuando cierra todo lo demás.</p>
         </div>
@@ -442,7 +547,7 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
     <div class="wrap">
       <div class="head">
         <div>
-          <p class="kicker">05 — Contenido</p>
+          <p class="kicker">06 — Contenido</p>
           <h2>15 ideas para grabar</h2>
           <p class="sub">Marca las que ya tengas. Se guarda en este navegador.</p>
         </div>
@@ -456,7 +561,7 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
     <div class="wrap">
       <div class="head">
         <div>
-          <p class="kicker">06 — Dinero</p>
+          <p class="kicker">07 — Dinero</p>
           <h2>Cuánto cuesta</h2>
           <p class="sub">Sin vuelos (ya pagados) ni alojamiento. Tres bloques: ruta, días libres y vídeos.</p>
         </div>
@@ -481,7 +586,7 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
     <div class="wrap">
       <div class="head">
         <div>
-          <p class="kicker">07 — Reservas</p>
+          <p class="kicker">08 — Reservas</p>
           <h2>Lo que falta por cerrar</h2>
           <p class="sub">Lo marcado en rojo caduca. Cada línea tiene su enlace directo de reserva.</p>
         </div>
@@ -494,7 +599,7 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   <section id="cumple">
     <div class="wrap">
       <div class="caja">
-        <p class="kicker">08 — Sorpresa</p>
+        <p class="kicker">09 — Sorpresa</p>
         <h2>El plan del cumple</h2>
         <p class="sub" style="margin-inline:auto">Esto no lo ve Marc. Contraseña, por favor.</p>
         <input id="passCumple" type="password" placeholder="Contraseña" autocomplete="off" aria-label="Contraseña">

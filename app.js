@@ -1,8 +1,9 @@
-// app.js — render de la web v30
+// app.js — render de la web v31
 import {
   ROUTE, BASES, MAPS_DATA, POIS, POI_ORDER, COMIDA_DATA, FIESTA_DATA,
   VIDEOS, TIPS, CHECK_DATA, BUDGET, BUDGET_EXTRA, CREDITOS,
 } from './datos.js';
+import { RUTA_DIA, ANCLAS, TIENDAS, STREAMERS } from './datos-plan.js';
 
 const $ = (s, c = document) => c.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -43,7 +44,9 @@ function pintarRuta() {
   const cont = $('#rutaLista');
   cont.innerHTML = ROUTE.map((r) => {
     const b = baseCercana(...(r.city.includes('TOKIO') ? BASES[1].c : BASES[0].c));
-    return `<article class="diacard" data-i="${r.d}" data-ciudad="${esc(r.city)}">
+    const cfg = RUTA_DIA[r.d] || {};
+    const url = rutaDelDia(r.d);
+    return `<article class="diacard" data-i="${r.d}" data-ciudad="${esc(r.city)}" data-bk="${esc(r.title)}" data-bk-sub="Día ${r.d} · ${esc(r.city)} · ${esc(r.fecha)}">
       ${r.img ? `<div class="fotoWrap"><img class="foto" src="${esc(r.img)}" alt="${esc(r.title)} · ${esc(r.city)}" loading="lazy" decoding="async"></div>` : ''}
       <div class="top"><span class="n">DÍA ${String(r.d).padStart(2, '0')}</span><span class="f">${esc(r.fecha)}</span></div>
       <div class="kicker" style="margin:0;color:var(--yellow)">${esc(r.city)}</div>
@@ -60,10 +63,16 @@ function pintarRuta() {
       ${r.extra ? `<p class="tag x" style="margin:0;display:inline-block">⚠️ ${esc(r.extra)}</p>` : ''}
       <div class="pie">
         <span class="tag">${esc(r.price)} /día</span>
-        ${botonMaps(mapsDir(b.c, null, 'transit'), b.n.replace('Base ', ''), 'btn ghost')}
+        ${url ? `<a class="btn prim" style="min-height:44px;padding:9px 15px;font-size:15px" href="${esc(url)}" target="_blank" rel="noopener">🧭 Ruta del día</a>` : ''}
+        ${(cfg.tickets || []).map((t) => `<a class="btn ghost" style="min-height:44px;padding:9px 15px;font-size:15px" href="${esc(t.u)}" target="_blank" rel="noopener">🎫 ${esc(t.t.split(' ')[0])}</a>`).join('')}
+        <button class="btn ghost" style="min-height:44px;padding:9px 15px;font-size:15px" data-mapa="${r.d}">🗺️ Mapa</button>
       </div>
     </article>`;
   }).join('');
+  cont.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-mapa]');
+    if (b) verDiaEnMapa(Number(b.dataset.mapa));
+  });
 
   // rail sincronizado con el scroll real del carrusel
   const railDia = $('#railDia'), railCiudad = $('#railCiudad'), railFecha = $('#railFecha'),
@@ -96,79 +105,8 @@ function pintarRuta() {
   pintarRail();
 }
 
-// ---------------------------------------------------------------- MAPA
-let mapa = null, capa = null;
-function pintarMapa() {
-  if (typeof L === 'undefined') {
-    $('#mapaCaja').innerHTML = '<p style="padding:20px">El mapa no ha cargado (sin conexión). Los enlaces de Google Maps de abajo siguen funcionando.</p>';
-    return;
-  }
-  mapa = L.map('mapaCaja', { scrollWheelZoom: true, zoomControl: true }).setView([35.2, 136.4], 7);
-  // Esri World Street Map: aspecto de mapa de calles claro, sin API key ni marca de agua
-  capa = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-    attribution: 'Tiles &copy; Esri &mdash; OpenStreetMap', maxZoom: 19,
-  }).addTo(mapa);
+// (mapa v30 retirado: la implementación vive en «MAPA v31», más abajo)
 
-  const COLOR = { base: '#f5c518', 'Ciudad y ocio': '#00c2ff', Naturaleza: '#3ddc84', Cultura: '#f5c518', 'Museos y parques': '#a13dff', spot: '#3ddcff', food: '#ff3b5c', light: '#f5c518' };
-  const ETIQUETA = { base: 'Base', spot: 'Spot', food: 'Comida', light: 'Iluminación' };
-  const icono = (color, emoji) => L.divIcon({
-    className: '', iconSize: [30, 30], iconAnchor: [15, 15],
-    html: `<div style="width:30px;height:30px;border-radius:50%;background:${color};display:grid;place-items:center;font-size:14px;border:2px solid #0b0e14;box-shadow:0 0 12px ${color}88">${emoji}</div>`,
-  });
-
-  const puntos = [...MAPS_DATA, ...POIS.map((p) => ({ n: `${p.f} ${p.n}`, d: p.d, c: [p.lat, p.lng], t: p.cat }))];
-
-  puntos.forEach((p) => {
-    if (!p.c) return;
-    const col = COLOR[p.t] || '#7c5cff';
-    const esBase = p.t === 'base';
-    const mk = L.marker(p.c, { icon: icono(col, esBase ? '🏠' : '•'), title: p.n }).addTo(mapa);
-    const base = baseCercana(...p.c);
-    mk.bindPopup(`<b>${esc(p.n)}</b><br>${esc(p.d || '')}<br><a href="${mapsDir(p.c, base.c)}" target="_blank" rel="noopener">Ruta desde ${esc(base.n.split(' · ')[1])}</a>`);
-  });
-
-  // botones de ciudad
-  const AREAS = {
-    Todo: { c: [35.2, 136.4], z: 7 },
-    Osaka: { c: [34.6686, 135.5017], z: 13 },
-    Kioto: { c: [35.0036, 135.7681], z: 13 },
-    Nara: { c: [34.6851, 135.8048], z: 14 },
-    Tokio: { c: [35.6938, 139.7000], z: 12 },
-    'Casa Osaka': { c: BASES[0].c, z: 16 },
-    'Casa Tokio': { c: BASES[1].c, z: 17 },
-  };
-  const bc = $('#mapaCiudades');
-  bc.innerHTML = Object.keys(AREAS).map((k, i) => `<button data-k="${esc(k)}" class="${i === 0 ? 'on' : ''}">${esc(k)}</button>`).join('');
-  bc.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    bc.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
-    const a = AREAS[b.dataset.k];
-    mapa.setView(a.c, a.z, { animate: true, duration: 0.6 });
-  });
-
-  // leyenda
-  const cats = {};
-  puntos.forEach((p) => { if (p.c) cats[p.t] = (cats[p.t] || 0) + 1; });
-  $('#mapaLeyenda').innerHTML = Object.entries(cats)
-    .map(([c, n]) => `<span><i style="background:${COLOR[c] || '#7c5cff'}"></i>${esc(ETIQUETA[c] || c)} (${n})</span>`).join('');
-
-  // lista ordenada por cercanía a la base de Osaka por defecto
-  pintarListaMapa(BASES[0]);
-}
-function pintarListaMapa(base) {
-  const items = [...MAPS_DATA, ...POIS.map((p) => ({ n: `${p.f} ${p.n}`, d: p.d, c: [p.lat, p.lng], t: p.cat }))]
-    .filter((p) => p.c)
-    .map((p) => ({ ...p, dist: Math.round(haversine(base.c, p.c)) }))
-    .sort((a, b) => a.dist - b.dist)
-    .slice(0, 24);
-  $('#mapaLista').innerHTML = items.map((p) => `<article class="card">
-    <div class="cuerpo">
-      <h3>${esc(p.n)}</h3>
-      <p>${esc(p.d || '')}</p>
-      <div class="meta"><span class="tag">${p.dist} m de ${esc(base.n.split(' · ')[1])}</span>${botonMaps(mapsDir(p.c, base.c, p.dist < 200 ? 'walking' : 'transit'))}</div>
-    </div>
-  </article>`).join('');
-}
 function haversine(a, b) {
   const R = 6371000, t = (x) => (x * Math.PI) / 180;
   const dLat = t(b[0] - a[0]), dLng = t(b[1] - a[1]);
@@ -357,6 +295,353 @@ function arreglarHash() {
   setTimeout(ir, 700);
 }
 
+
+// ---------------------------------------------------------------- RUTA DEL DÍA (1 clic)
+function ancla(k) {
+  if (!k) return null;
+  if (k === 'base') return BASES[0].c;
+  if (k === 'baseTokio') return BASES[1].c;
+  return ANCLAS[k] || null;
+}
+function rutaDelDia(d) {
+  const cfg = RUTA_DIA[d];
+  if (!cfg) return null;
+  const o = ancla(cfg.origen), dest = ancla(cfg.destino);
+  if (!o || !dest) return null;
+  const paradas = (cfg.paradas || []).map(ancla).filter(Boolean);
+  let url = `https://www.google.com/maps/dir/?api=1&origin=${o.join(',')}&destination=${dest.join(',')}`;
+  if (paradas.length) url += `&waypoints=${paradas.map((x) => x.join(',')).join('|')}`;
+  return `${url}&travelmode=${cfg.modo || 'transit'}&hl=es`;
+}
+function puntosDelDia(d) {
+  const cfg = RUTA_DIA[d];
+  if (!cfg) return [];
+  return [ancla(cfg.origen), ...(cfg.paradas || []).map(ancla), ancla(cfg.destino)]
+    .filter(Boolean).filter((x, i, a) => i === 0 || x[0] !== a[i - 1][0] || x[1] !== a[i - 1][1]);
+}
+
+// ---------------------------------------------------------------- HOY
+const DIA_DE = (() => {
+  const hoy = new Date();
+  return Math.floor((Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - Date.UTC(2026, 11, 10)) / 86400000) + 1;
+})();
+function diaSeleccionado() {
+  const guardado = LS.get('jp_dia', null);
+  if (Number.isInteger(guardado) && guardado >= 1 && guardado <= ROUTE.length) return guardado;
+  return Math.min(Math.max(DIA_DE, 1), ROUTE.length);
+}
+function textoEstado() {
+  if (DIA_DE < 1) return `Faltan ${1 - DIA_DE} día${1 - DIA_DE === 1 ? '' : 's'} para el viaje · preview del día 1`;
+  if (DIA_DE > ROUTE.length) return 'Viaje terminado · repasa los días';
+  return `Hoy es el día ${DIA_DE} de ${ROUTE.length}`;
+}
+function pintarHoy() {
+  const cont = $('#hoyCaja');
+  if (!cont) return;
+  const d = diaSeleccionado();
+  const r = ROUTE[d - 1]; if (!r) return;
+  const cfg = RUTA_DIA[d] || {};
+  const url = rutaDelDia(d);
+  const base = r.city.includes('TOKIO') ? BASES[1] : BASES[0];
+  cont.innerHTML = `
+    <div class="hoyTop">
+      <div class="hoyDia">${String(r.d).padStart(2, '0')}</div>
+      <div class="hoyMeta">
+        <span class="c">${esc(r.city)}</span>
+        <span class="f">${esc(r.fecha)} · ${esc(textoEstado())}</span>
+      </div>
+      <div class="hoyNav">
+        <button id="hoyPrev" aria-label="Día anterior">‹</button>
+        <span class="hoyProg">${d} / ${ROUTE.length}</span>
+        <button id="hoyNext" aria-label="Día siguiente">›</button>
+      </div>
+    </div>
+    <h3 style="font-size:clamp(24px,2.4vw,38px);margin:0">${esc(r.title)} ${r.badge ? `<span class="tag p">${esc(r.badge)}</span>` : ''}</h3>
+    <div class="hoySlots">
+      <div><b>MAÑANA</b><p>${esc(r.m)}</p></div>
+      <div><b>TARDE</b><p>${esc(r.t)}</p></div>
+      <div><b>NOCHE</b><p>${esc(r.n)}</p></div>
+      <div><b>MOVERSE</b><p>${esc(r.tr)}</p></div>
+      <div><b>COMER</b><p>${esc(r.food)}</p></div>
+      <div><b>DORMIR</b><p>${esc(base.n)}</p></div>
+    </div>
+    <div class="hoyBtns">
+      ${url ? `<a class="btn prim" href="${esc(url)}" target="_blank" rel="noopener">🧭 Ruta del día en Google Maps</a>` : ''}
+      ${(cfg.tickets || []).map((t) => `<a class="btn ghost" href="${esc(t.u)}" target="_blank" rel="noopener">🎫 ${esc(t.t)}</a>`).join('')}
+      <button class="btn ghost" id="hoyMapa">🗺️ Ver el día en el mapa</button>
+      <a class="btn ghost" href="#ruta" id="hoyTarjeta">📋 Tarjeta del día</a>
+    </div>`;
+  $('#hoyPrev').addEventListener('click', () => { LS.set('jp_dia', Math.max(1, d - 1)); pintarHoy(); });
+  $('#hoyNext').addEventListener('click', () => { LS.set('jp_dia', Math.min(ROUTE.length, d + 1)); pintarHoy(); });
+  $('#hoyMapa').addEventListener('click', () => verDiaEnMapa(d));
+  $('#hoyTarjeta').addEventListener('click', (e) => {
+    e.preventDefault();
+    const card = $(`.diacard[data-i="${d}"]`);
+    if (!card) return;
+    card.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'center' });
+    card.classList.add('flash');
+    setTimeout(() => card.classList.remove('flash'), 1800);
+  });
+}
+
+// ---------------------------------------------------------------- MAPA v31 (filtros + ruta del día)
+let mapa = null, capa = null, capaPuntos = null, capaRuta = null;
+const COLOR = { base: '#f5c518', spot: '#00c2ff', food: '#ff3b5c', fiesta: '#a13dff', tienda: '#3ddc84', friki: '#ff9f1c', light: '#f5c518', idea: '#8b95a7' };
+const ETIQUETA = { base: 'Casas', spot: 'Ruta', food: 'Comida', fiesta: 'Fiesta', tienda: 'Ropa', friki: 'Friki', light: 'Luces', idea: 'Ideas' };
+const IDEAS = /Nikko|Takayama|Hiroshima|Hakone|Okinawa|DisneySea|Ghibli/i;
+let filtroMapa = 'todo';
+
+function catalogo() {
+  const out = [];
+  BASES.forEach((b) => out.push({ n: b.n, d: b.d, c: b.c, cat: 'base' }));
+  MAPS_DATA.forEach((x) => out.push({ n: x.n, d: x.d, c: x.c, cat: x.t === 'light' ? 'light' : x.t === 'food' ? 'food' : x.t === 'fiesta' ? 'fiesta' : 'spot' }));
+  POIS.forEach((x) => out.push({ n: `${x.f} ${x.n}`, d: x.d, c: [x.lat, x.lng], cat: IDEAS.test(x.n) ? 'idea' : 'spot' }));
+  TIENDAS.forEach((t) => {
+    if (!t.c) return;
+    out.push({ n: t.n, d: `${t.zona || t.ciudad} · ${t.que || ''}`, c: t.c, cat: (t.tipo === 'friki' || t.tipo === 'cartas') ? 'friki' : 'tienda' });
+  });
+  STREAMERS.forEach((x) => { if (x.c) out.push({ n: x.n, d: x.que || '', c: x.c, cat: 'spot' }); });
+  return out.filter((x) => x.c);
+}
+function iconoMapa(color, emoji, num) {
+  if (num) {
+    return L.divIcon({
+      className: '', iconSize: [30, 30], iconAnchor: [15, 15],
+      html: `<div style="width:30px;height:30px;border-radius:50%;background:${color};display:grid;place-items:center;font-family:var(--f-mono);font-size:14px;font-weight:700;color:#0b0e14;border:2px solid #0b0e14;box-shadow:0 0 0 3px ${color}44">${num}</div>`,
+    });
+  }
+  return L.divIcon({
+    className: '', iconSize: [28, 28], iconAnchor: [14, 14],
+    html: `<div style="width:28px;height:28px;border-radius:50%;background:${color};display:grid;place-items:center;font-size:13px;border:2px solid #0b0e14;box-shadow:0 0 12px ${color}88">${emoji}</div>`,
+  });
+}
+function pintarMapa() {
+  if (typeof L === 'undefined') {
+    $('#mapaCaja').innerHTML = '<p style="padding:20px">El mapa no ha cargado (sin conexión). Los enlaces de Google Maps de abajo siguen funcionando.</p>';
+    return;
+  }
+  mapa = L.map('mapaCaja', { scrollWheelZoom: true, zoomControl: true }).setView([35.2, 136.4], 7);
+  capa = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; OpenStreetMap', maxZoom: 19,
+  }).addTo(mapa);
+  capaPuntos = L.layerGroup().addTo(mapa);
+  capaRuta = L.layerGroup().addTo(mapa);
+
+  const todos = catalogo();
+  const cuenta = {};
+  todos.forEach((x) => { cuenta[x.cat] = (cuenta[x.cat] || 0) + 1; });
+  const orden = ['todo', 'base', 'spot', 'food', 'fiesta', 'tienda', 'friki', 'light', 'idea'];
+  const fc = $('#mapaFiltros');
+  fc.innerHTML = orden.filter((k) => k === 'todo' || cuenta[k])
+    .map((k) => `<button data-f="${k}" class="${k === filtroMapa ? 'on' : ''}">${k === 'todo' ? 'Todo' : esc(ETIQUETA[k])}<span class="n">${k === 'todo' ? todos.length : cuenta[k]}</span></button>`).join('');
+
+  function pintarPuntos() {
+    capaPuntos.clearLayers();
+    todos.filter((x) => filtroMapa === 'todo' || x.cat === filtroMapa).forEach((x) => {
+      const col = COLOR[x.cat] || '#7c5cff';
+      const esBase = x.cat === 'base';
+      const mk = L.marker(x.c, { icon: iconoMapa(col, esBase ? '🏠' : '•'), title: x.n }).addTo(capaPuntos);
+      const base = baseCercana(...x.c);
+      mk.bindPopup(`<b>${esc(x.n)}</b><br>${esc(x.d || '')}<br><a href="${mapsDir(x.c, base.c)}" target="_blank" rel="noopener">Ruta desde ${esc(base.n.split(' · ')[1])}</a>`);
+    });
+  }
+  fc.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    filtroMapa = b.dataset.f;
+    fc.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    pintarPuntos();
+  });
+
+  const AREAS = {
+    Todo: { c: [35.2, 136.4], z: 7 },
+    Osaka: { c: [34.6686, 135.5017], z: 13 },
+    Kioto: { c: [35.0036, 135.7681], z: 13 },
+    Nara: { c: [34.6851, 135.8048], z: 14 },
+    Tokio: { c: [35.6938, 139.7000], z: 12 },
+    'Casa Osaka': { c: BASES[0].c, z: 16 },
+    'Casa Tokio': { c: BASES[1].c, z: 17 },
+  };
+  const bc = $('#mapaCiudades');
+  bc.innerHTML = Object.keys(AREAS).map((k, i) => `<button data-k="${esc(k)}" class="${i === 0 ? 'on' : ''}">${esc(k)}</button>`).join('');
+  bc.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    bc.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    const a = AREAS[b.dataset.k];
+    mapa.setView(a.c, a.z, { animate: true, duration: 0.6 });
+  });
+
+  const sel = $('#mapaDia');
+  if (sel) {
+    sel.innerHTML = '<option value="">Ruta de un día…</option>' +
+      ROUTE.map((r) => `<option value="${r.d}">Día ${r.d} · ${esc(r.fecha)} · ${esc(r.title)}</option>`).join('');
+    sel.addEventListener('change', () => { if (sel.value) dibujarDia(Number(sel.value), false); else capaRuta.clearLayers(); });
+  }
+
+  $('#mapaLeyenda').innerHTML = orden.filter((k) => k !== 'todo' && cuenta[k])
+    .map((c) => `<span><i style="background:${COLOR[c]}"></i>${esc(ETIQUETA[c])} (${cuenta[c]})</span>`).join('');
+
+  pintarPuntos();
+  pintarListaMapa(BASES[0]);
+}
+function dibujarDia(d, mover = true) {
+  if (!mapa || !capaRuta) return;
+  capaRuta.clearLayers();
+  const pts = puntosDelDia(d);
+  if (!pts.length) return;
+  const cfg = RUTA_DIA[d] || {};
+  const col = cfg.modo === 'walking' ? '#3ddc84' : '#ff3b5c';
+  L.polyline(pts, { color: col, weight: 4, opacity: 0.9, dashArray: '10 8', lineCap: 'round' }).addTo(capaRuta);
+  pts.forEach((x, i) => {
+    L.marker(x, { icon: iconoMapa(col, '•', i + 1), title: `Parada ${i + 1} del día ${d}` }).addTo(capaRuta)
+      .bindPopup(`<b>Día ${d} · parada ${i + 1}</b><br>${esc(ROUTE[d - 1].fecha)}<br><a href="${mapsDir(x, pts[0], cfg.modo || 'transit')}" target="_blank" rel="noopener">Ruta desde la salida</a>`);
+  });
+  if (mover) {
+    mapa.flyToBounds(L.latLngBounds(pts).pad(0.25), { duration: 0.8 });
+    const sel = $('#mapaDia'); if (sel) sel.value = String(d);
+    const caja = $('#mapaCaja');
+    if (caja) caja.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+function verDiaEnMapa(d) {
+  LS.set('jp_dia', d);
+  pintarHoy();
+  dibujarDia(d, true);
+}
+function pintarListaMapa(base) {
+  const items = catalogo()
+    .map((x) => ({ ...x, dist: Math.round(haversine(base.c, x.c)) }))
+    .sort((a, b) => a.dist - b.dist)
+    .slice(0, 24);
+  $('#mapaLista').innerHTML = items.map((x) => `<article class="card" data-bk="${esc(x.n)}" data-bk-sub="${esc(x.d || '')}">
+    <div class="cuerpo">
+      <h3>${esc(x.n)}</h3>
+      <p>${esc(x.d || '')}</p>
+      <div class="meta"><span class="tag">${x.dist} m de ${esc(base.n.split(' · ')[1])}</span>${botonMaps(mapsDir(x.c, base.c, x.dist < 200 ? 'walking' : 'transit'))}</div>
+    </div>
+  </article>`).join('');
+}
+
+// ---------------------------------------------------------------- TIENDAS
+let filtroTienda = 'todo';
+function tipoEtiqueta(t) {
+  return { ropa: 'Ropa', vintage: 'Vintage', elegante: 'Elegante', retro: 'Retro', friki: 'Friki', cartas: 'Cartas' }[t] || t;
+}
+function pintarTiendas() {
+  const lista = $('#tiendasLista'), filtros = $('#tiendasFiltros');
+  if (!lista) return;
+  if (!TIENDAS.length) {
+    const sec = $('#tiendas'); if (sec) sec.hidden = true;
+    const link = document.querySelector('#navlinks a[href="#tiendas"]'); if (link) link.hidden = true;
+    return;
+  }
+  const tipos = {};
+  TIENDAS.forEach((t) => (t.tipos || [t.tipo]).forEach((x) => { tipos[x] = (tipos[x] || 0) + 1; }));
+  const orden = ['todo', 'ropa', 'vintage', 'elegante', 'retro', 'cartas', 'friki'].filter((k) => k === 'todo' || tipos[k]);
+  filtros.innerHTML = orden.map((k) => `<button data-f="${k}" class="${k === filtroTienda ? 'on' : ''}">${k === 'todo' ? 'Todo' : tipoEtiqueta(k)}<span class="n">${k === 'todo' ? TIENDAS.length : tipos[k]}</span></button>`).join('');
+  filtros.onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    filtroTienda = b.dataset.f;
+    pintarTiendas();
+  };
+  const visibles = TIENDAS.filter((t) => filtroTienda === 'todo' || (t.tipos || [t.tipo]).includes(filtroTienda));
+  const cue = $('#tiendasCuenta');
+  if (cue) cue.textContent = `${visibles.length} de ${TIENDAS.length} tiendas`;
+  lista.innerHTML = visibles.map((t) => {
+    const c = t.c || null;
+    const base = c ? baseCercana(...c) : BASES[0];
+    const img = t.img ? `<img src="${esc(t.img)}" alt="${esc(t.n)}" loading="lazy" decoding="async">` : '';
+    return `<article class="card" data-bk="${esc(t.n)}" data-bk-sub="${esc((t.zona || t.ciudad) + ' · ' + (t.que || ''))}">${img}<div class="cuerpo">
+      <span class="tipo">${(t.tipos || [t.tipo]).map(tipoEtiqueta).join(' · ')}</span>
+      <h3>${esc(t.n)} ${t.jp ? `<span class="jp">${esc(t.jp)}</span>` : ''}</h3>
+      <p>${esc(t.que || '')}</p>
+      <p class="dir">📍 ${esc(t.dir || '')}${t.est ? ` · ${esc(t.est)}` : ''}</p>
+      <div class="meta">
+        ${t.precio ? `<span class="tag p">${esc(t.precio)}</span>` : ''}
+        ${t.hor ? `<span class="tag">🕐 ${esc(t.hor)}</span>` : ''}
+        ${t.web ? `<a class="tag" style="text-decoration:none;color:var(--cyan)" href="${esc(t.web)}" target="_blank" rel="noopener">Web</a>` : ''}
+        ${c ? botonMaps(mapsDir(c, base.c, 'transit'), 'Cómo llegar') : (t.maps ? botonMaps(t.maps, 'Cómo llegar') : '')}
+      </div></div></article>`;
+  }).join('');
+}
+
+// ---------------------------------------------------------------- BUSCADOR
+function montarBusqueda() {
+  const input = $('#buscar'), res = $('#buscarRes');
+  if (!input || !res) return;
+  const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  let items = [];
+  const recolectar = () => { items = $$('[data-bk]').map((el) => ({ el, t: el.dataset.bk || '', s: el.dataset.bkSub || '' })).filter((x) => x.t); };
+  setTimeout(recolectar, 400);
+  function pintar() {
+    const q = norm(input.value).trim();
+    if (q.length < 2) { res.classList.remove('on'); res.innerHTML = ''; return; }
+    const hits = items.filter((x) => norm(x.t).includes(q) || norm(x.s).includes(q)).slice(0, 10);
+    res.innerHTML = hits.length
+      ? hits.map((x, i) => `<a href="#" data-i="${i}"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></a>`).join('')
+      : '<a href="#" data-i="-1"><b>Nada</b><small>Prueba con “ramen”, “vintage”, “teamLab”…</small></a>';
+    res.classList.add('on');
+    res.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const i = Number(a.dataset.i);
+      if (i < 0) return;
+      const el = hits[i].el;
+      res.classList.remove('on'); input.value = '';
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('flash');
+      setTimeout(() => el.classList.remove('flash'), 1800);
+    }));
+  }
+  input.addEventListener('input', pintar);
+  input.addEventListener('focus', pintar);
+  document.addEventListener('click', (e) => { if (!e.target.closest('#buscarWrap')) res.classList.remove('on'); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+    if (e.key === 'Escape') { res.classList.remove('on'); input.blur(); }
+  });
+}
+
+// ---------------------------------------------------------------- REVEAL / PROGRESO / CONTADORES
+function montarReveals() {
+  const io = new IntersectionObserver((ents) => {
+    ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  $$('.aparece').forEach((el) => io.observe(el));
+
+  const prog = $('#prog');
+  if (prog) {
+    const pinta = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      prog.style.width = `${h > 0 ? Math.min(100, (scrollY / h) * 100) : 0}%`;
+    };
+    addEventListener('scroll', pinta, { passive: true });
+    addEventListener('resize', pinta);
+    pinta();
+  }
+
+  const io2 = new IntersectionObserver((ents) => {
+    ents.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io2.unobserve(e.target);
+      const el = e.target;
+      const txt = el.textContent.trim();
+      const m = txt.match(/^([\d.,]+)\s*(.*)$/);
+      if (!m) return;
+      const fin = parseFloat(m[1].replace(/\./g, '').replace(',', '.'));
+      const cola = m[2] ? ` ${m[2]}` : '';
+      if (!isFinite(fin)) return;
+      let t0 = null;
+      const paso = (ts) => {
+        if (!t0) t0 = ts;
+        const p = Math.min(1, (ts - t0) / 900);
+        el.textContent = `${Math.round(fin * (1 - Math.pow(1 - p, 3)))}${cola}`;
+        if (p < 1) requestAnimationFrame(paso); else el.textContent = txt;
+      };
+      requestAnimationFrame(paso);
+    });
+  }, { threshold: 0.6 });
+  $$('.stats b').forEach((s) => io2.observe(s));
+}
+
 function pintarCreditos() {
   const cont = $('#footDatos');
   if (!cont) return;
@@ -372,16 +657,20 @@ function pintarCreditos() {
 
 // ---------------------------------------------------------------- INIT
 document.body.classList.remove('nojs');
+pintarHoy();
 pintarRuta();
 pintarMapa();
 pintarFichas(COMIDA_DATA, $('#comidaLista'));
 pintarFichas(FIESTA_DATA, $('#fiestaLista'));
+pintarTiendas();
 pintarVideos();
 pintarPresupuesto();
 pintarChecklist();
 montarCumple();
 montarTema();
 montarNav();
+montarBusqueda();
+montarReveals();
 pintarCreditos();
 arreglarHash();
-console.log('[app v30] listo ·', ROUTE.length, 'días ·', CHECK_DATA.reduce((a, g) => a + g[1].length, 0), 'ítems de checklist');
+console.log('[app v31] listo ·', ROUTE.length, 'días ·', TIENDAS.length, 'tiendas ·', CHECK_DATA.reduce((a, g) => a + g[1].length, 0), 'ítems');
