@@ -432,6 +432,12 @@ function pintarHoy() {
       </div>
     </div>
     <h3 style="font-size:clamp(24px,2.4vw,38px);margin:0">${esc(r.title)} ${r.badge ? `<span class="tag p">${esc(r.badge)}</span>` : ''}</h3>
+    <div class="hoyBtns">
+      ${url ? `<a class="btn prim" href="${esc(url)}" target="_blank" rel="noopener">🧭 Ruta del día en Google Maps</a>` : ''}
+      ${(cfg.tickets || []).map((t) => `<a class="btn ghost" href="${esc(t.u)}" target="_blank" rel="noopener">🎫 ${esc(t.t)}</a>`).join('')}
+      <button class="btn ghost" id="hoyMapa">🗺️ Ver el día en el mapa</button>
+      <a class="btn ghost" href="#ruta" id="hoyTarjeta">📋 Tarjeta del día</a>
+    </div>
     <div class="hoySlots">
       <div><b>MAÑANA</b><p>${esc(r.m)}</p></div>
       <div><b>TARDE</b><p>${esc(r.t)}</p></div>
@@ -467,13 +473,7 @@ function pintarHoy() {
     ${(PASOS[d] || []).length ? `<div class="pasos">
       <b class="tt">PASO A PASO</b>
       <ol>${PASOS[d].map((p) => `<li><span class="ic">${p.i || '•'}</span><span>${esc(p.t)}</span></li>`).join('')}</ol>
-    </div>` : ''}
-    <div class="hoyBtns">
-      ${url ? `<a class="btn prim" href="${esc(url)}" target="_blank" rel="noopener">🧭 Ruta del día en Google Maps</a>` : ''}
-      ${(cfg.tickets || []).map((t) => `<a class="btn ghost" href="${esc(t.u)}" target="_blank" rel="noopener">🎫 ${esc(t.t)}</a>`).join('')}
-      <button class="btn ghost" id="hoyMapa">🗺️ Ver el día en el mapa</button>
-      <a class="btn ghost" href="#ruta" id="hoyTarjeta">📋 Tarjeta del día</a>
-    </div>`;
+    </div>` : ''}`;;
   $('#hoyPrev').addEventListener('click', () => { LS.set('jp_dia', Math.max(1, d - 1)); pintarHoy(); });
   $('#hoyNext').addEventListener('click', () => { LS.set('jp_dia', Math.min(ROUTE.length, d + 1)); pintarHoy(); });
   $('#hoyMapa').addEventListener('click', () => verDiaEnMapa(d));
