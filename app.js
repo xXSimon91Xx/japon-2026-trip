@@ -115,23 +115,53 @@ function haversine(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-// ---------------------------------------------------------------- COMIDA / FIESTA
-function pintarFichas(datos, cont) {
-  const out = [];
+// ---------------------------------------------------------------- COMIDA / FIESTA (fichas ricas + filtros)
+const filtroFichas = { comida: 'todo', fiesta: 'todo' };
+function gruposDe(datos) {
+  const g = []; let act = null;
   for (const x of datos) {
-    if (x.tipo === 'grupo') { out.push(`<h3 class="grupo">${esc(x.titulo)}</h3>`); continue; }
-    const dest = coordsDe(x.maps);
-    const base = dest ? baseCercana(...dest) : BASES[0];
-    const img = x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async">` : '';
-    out.push(`<article class="card" data-bk="${esc(x.tit)}" data-bk-sub="${esc(x.desc || '')}">${img}<div class="cuerpo">
-      <h3>${esc(x.tit)}</h3><p>${esc(x.desc || '')}</p>
-      <div class="meta">
-        ${x.precio ? `<span class="tag p">${esc(x.precio)}</span>` : ''}
-        ${x.horario ? `<span class="tag">${esc(x.horario)}</span>` : ''}
-        ${dest ? botonMaps(mapsDir(dest, base.c, 'walking')) : ''}
-      </div></div></article>`);
+    if (x.tipo === 'grupo') { act = { nombre: x.titulo, items: [] }; g.push(act); continue; }
+    if (!act) { act = { nombre: 'Otros', items: [] }; g.push(act); }
+    act.items.push(x);
   }
-  cont.innerHTML = `<div class="rejilla">${out.join('')}</div>`;
+  return g;
+}
+function fichaHTML(x) {
+  const dest = coordsDe(x.maps);
+  const base = dest ? baseCercana(...dest) : BASES[0];
+  const ciudad = base.n.includes('Tokio') ? 'Tokio' : 'Osaka';
+  const dist = dest ? Math.round(haversine(dest, base.c)) : null;
+  const img = x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async">` : '';
+  return `<article class="card" data-bk="${esc(x.tit)}" data-bk-sub="${esc(x.desc || '')}">${img}<div class="cuerpo">
+    <span class="tipo">${esc(ciudad)}</span>
+    <h3>${esc(x.tit)}</h3>
+    <p>${esc(x.desc || '')}</p>
+    ${dist !== null ? `<p class="dir">📍 a ${dist < 1000 ? dist + ' m' : (dist / 1000).toFixed(1).replace('.', ',') + ' km'} de ${esc(base.n.split(' · ')[1])}</p>` : ''}
+    <div class="meta">
+      ${x.precio ? `<span class="tag p">${esc(x.precio)}</span>` : ''}
+      ${x.horario ? `<span class="tag">${esc(x.horario)}</span>` : ''}
+      ${dest ? botonMaps(mapsDir(dest, base.c, dist !== null && dist < 300 ? 'walking' : 'transit'), 'Cómo llegar') : ''}
+    </div></div></article>`;
+}
+function pintarFichas(datos, cont, clave) {
+  if (!cont) return;
+  const grupos = gruposDe(datos);
+  const total = grupos.reduce((a, g) => a + g.items.length, 0);
+  const chips = document.getElementById(`${clave}Filtros`);
+  const sel = filtroFichas[clave] || 'todo';
+  if (chips) {
+    chips.innerHTML = `<button data-g="todo" class="${sel === 'todo' ? 'on' : ''}">Todo<span class="n">${total}</span></button>` +
+      grupos.map((g) => `<button data-g="${esc(g.nombre)}" class="${sel === g.nombre ? 'on' : ''}">${esc(g.nombre)}<span class="n">${g.items.length}</span></button>`).join('');
+    chips.onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      filtroFichas[clave] = b.dataset.g;
+      pintarFichas(datos, cont, clave);
+    };
+  }
+  const visibles = sel === 'todo' ? grupos : grupos.filter((g) => g.nombre === sel);
+  cont.innerHTML = visibles.map((g) => `
+    <h3 class="grupo">${esc(g.nombre)}</h3>
+    <div class="rejilla">${g.items.map(fichaHTML).join('')}</div>`).join('');
 }
 
 // ---------------------------------------------------------------- VIDEOS
@@ -811,8 +841,8 @@ pintarHoy();
 pintarLuces();
 pintarRuta();
 pintarMapa();
-pintarFichas(COMIDA_DATA, $('#comidaLista'));
-pintarFichas(FIESTA_DATA, $('#fiestaLista'));
+pintarFichas(COMIDA_DATA, $('#comidaLista'), 'comida');
+pintarFichas(FIESTA_DATA, $('#fiestaLista'), 'fiesta');
 pintarTiendas();
 pintarVideos();
 pintarDirectos();

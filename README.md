@@ -25,6 +25,7 @@ solo como archivo histórico. Si un dato no está en la web, no existe.
 | `datos.js` | ruta, comidas, fiesta, vídeos, presupuesto, checklist |
 | `datos-plan.js` | ruta de 1 clic por día, anclas de coordenadas, tiendas |
 | `escena.js` | hero 3D (torii) con fallback a póster |
+| `vendor/` | Leaflet y three self-hosteados (la web no depende de CDNs) |
 | `img/` | fotos optimizadas (1100 px, q76) |
 
 ## Local

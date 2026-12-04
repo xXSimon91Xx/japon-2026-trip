@@ -86,31 +86,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 #escena{position:fixed;inset:0;width:100%;height:100vh;z-index:0;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 20%,#141926 0%,#0b0e14 62%,#07080c 100%)}
 html[data-tema="dia"] #escena{background:radial-gradient(120% 90% at 50% 20%,#fbf7ee 0%,#efe7d8 60%,#e4dac8 100%)}
-/* Sin 3D (móvil, reducir-movimiento o fallo del CDN): póster real, no un hueco */
-html.sin3d #escena{
-  background-image:
-    linear-gradient(90deg,rgba(11,14,20,.96) 0%,rgba(11,14,20,.80) 40%,rgba(11,14,20,.34) 68%,rgba(11,14,20,.50) 100%),
-    url("img/fotos/fushimi.jpg");
-  background-size:cover;background-position:center 38%;background-repeat:no-repeat
+/* Sin 3D: el fondo vive SOLO en el hero (antes tapaba toda la pagina) */
+html.sin3d #hero::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(11,14,20,.42) 0%,rgba(11,14,20,.72) 58%,var(--bg) 100%),
+    linear-gradient(90deg,rgba(11,14,20,.94) 0%,rgba(11,14,20,.58) 46%,rgba(11,14,20,.16) 100%),
+    url("img/zonas/shinjuku.jpg") center 32%/cover no-repeat
 }
-html[data-tema="dia"].sin3d #escena{
-  background-image:
-    linear-gradient(90deg,rgba(244,239,230,.97) 0%,rgba(244,239,230,.88) 40%,rgba(244,239,230,.42) 70%,rgba(244,239,230,.58) 100%),
-    url("img/fotos/fushimi.jpg")
-}
-/* en el movil la foto es vertical: degradado de arriba a abajo y foco en el tunel */
-@media (max-width:900px){
-  html.sin3d #escena{
-    background-image:
-      linear-gradient(180deg,rgba(11,14,20,.34) 0%,rgba(11,14,20,.14) 22%,rgba(11,14,20,.72) 55%,rgba(11,14,20,.96) 100%),
-      url("img/fotos/fushimi.jpg");
-    background-position:0 0,72% 42%
-  }
-  html[data-tema="dia"].sin3d #escena{
-    background-image:
-      linear-gradient(180deg,rgba(244,239,230,.34) 0%,rgba(244,239,230,.20) 22%,rgba(244,239,230,.82) 55%,rgba(244,239,230,.97) 100%),
-      url("img/fotos/fushimi.jpg")
-  }
+html[data-tema="dia"].sin3d #hero::after{
+  background:
+    linear-gradient(180deg,rgba(244,239,230,.55) 0%,rgba(244,239,230,.84) 58%,var(--bg) 100%),
+    linear-gradient(90deg,rgba(244,239,230,.96) 0%,rgba(244,239,230,.62) 46%,rgba(244,239,230,.20) 100%),
+    url("img/zonas/shinjuku.jpg") center 32%/cover no-repeat
 }
 main{position:relative;z-index:1}
 section{position:relative;padding:clamp(56px,7vh,110px) 0;border-top:1px solid var(--line)}
@@ -527,6 +515,7 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
           <p class="sub">De los 100¥ del konbini al wagyu del cumple. Precio, horario y botón de ruta en cada ficha.</p>
         </div>
       </div>
+      <div class="chips" id="comidaFiltros"></div>
       <div id="comidaLista"></div>
     </div>
   </section>
@@ -555,6 +544,7 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
           <p class="sub">Lo que está abierto cuando cierra todo lo demás.</p>
         </div>
       </div>
+      <div class="chips" id="fiestaFiltros"></div>
       <div id="fiestaLista"></div>
     </div>
   </section>
@@ -592,20 +582,23 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         <div>
           <p class="kicker">08 — Dinero</p>
           <h2>Cuánto cuesta</h2>
-          <p class="sub">Sin vuelos (ya pagados) ni alojamiento. Tres bloques: ruta, días libres y vídeos.</p>
+          <p class="sub">Sin vuelos (ya pagados) ni alojamiento. Todo cerrado: 620 € de conceptos + 100 € de días libres = <b>720 €</b> por persona; 870 € si grabas los vídeos.</p>
         </div>
       </div>
       <div class="dospaneles">
         <div class="panel">
-          <h3>Ruta 21 días · todos</h3>
+          <h3>Los 21 días · todos</h3>
           <div id="budgetDetalle"></div>
-          <div class="total"><span>Total ruta</span><b id="budgetTotal">620 €</b></div>
+          <div class="total"><span>Conceptos (comida · transporte · entradas · extras)</span><b id="budgetTotal">620 €</b></div>
+          <div class="fila"><span>Días libres (mínimo diario)</span><b>+100 €</b></div>
+          <div class="total"><span>Total de bolsillo</span><b>720 €</b></div>
+          <p class="sub" style="font-size:15px;margin:10px 0 0">Los 21 precios de cada tarjeta de día suman exactamente esos <b>720 €</b>. No hay nada más que calcular.</p>
         </div>
         <div class="panel">
-          <h3>Extras</h3>
+          <h3>Extras de grabación · solo quien grabe</h3>
           <div id="budgetExtra"></div>
-          <div class="total"><span>Todos (ruta + libres)</span><b>720 €</b></div>
           <div class="total"><span>Si grabas los vídeos</span><b>870 €</b></div>
+          <p class="sub" style="font-size:15px;margin:10px 0 0">Quien no grabe, se queda en los 720 €. Estos extras salen de las 15 ideas de vídeo, no son obligatorios.</p>
         </div>
       </div>
     </div>
