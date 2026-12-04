@@ -352,7 +352,8 @@ function tramosDelDia(d) {
     if (!c1 || !c2) continue;
     const km = haversine(c1, c2) / 1000;
     const modo = km < 1.6 ? 'walking' : (cfg.modo || 'transit');
-    const min = modo === 'walking' ? Math.max(3, Math.round((km / 4.6) * 60)) : Math.round((km / 22) * 60) + 8;
+    const vel = km > 100 ? 180 : 22; // shinkansen vs metro/urbano
+    const min = modo === 'walking' ? Math.max(3, Math.round((km / 4.6) * 60)) : Math.round((km / vel) * 60) + 8;
     out.push({
       de: ANCLA_NOMBRE[claves[i]] || claves[i],
       a: ANCLA_NOMBRE[claves[i + 1]] || claves[i + 1],
