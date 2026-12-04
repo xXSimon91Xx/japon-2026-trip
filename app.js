@@ -3,7 +3,7 @@ import {
   ROUTE, BASES, MAPS_DATA, POIS, POI_ORDER, COMIDA_DATA, FIESTA_DATA,
   VIDEOS, TIPS, CHECK_DATA, BUDGET, BUDGET_EXTRA, CREDITOS,
 } from './datos.js';
-import { RUTA_DIA, ANCLAS, TIENDAS, STREAMERS } from './datos-plan.js';
+import { RUTA_DIA, ANCLAS, TIENDAS, DIRECTOS, STREAMERS, ZONA_IMG, CREDITOS_ZONAS, AVISOS } from './datos-plan.js';
 
 const $ = (s, c = document) => c.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -188,6 +188,11 @@ function pintarPresupuesto() {
 function pintarChecklist() {
   const guardado = LS.get('jp_check', {});
   const cont = $('#checkLista');
+  const caja = $('#avisos');
+  if (caja && AVISOS.length) {
+    caja.innerHTML = `<h3>⚠️ Avisos de última hora (dic-2026)</h3>` +
+      AVISOS.map((a) => `<div class="fila" style="display:block"><b>${esc(a.t)}</b><div class="d" style="font-size:15px;color:var(--muted);margin-top:4px">${esc(a.d)}</div></div>`).join('');
+  }
   let idx = 0;
   cont.innerHTML = CHECK_DATA.map(([grupo, items]) => `
     <div class="grupoC"><h3>${esc(grupo)}</h3>
@@ -561,7 +566,8 @@ function pintarTiendas() {
   lista.innerHTML = visibles.map((t) => {
     const c = t.c || null;
     const base = c ? baseCercana(...c) : BASES[0];
-    const img = t.img ? `<img src="${esc(t.img)}" alt="${esc(t.n)}" loading="lazy" decoding="async">` : '';
+    const zona = ZONA_IMG[t.zona];
+    const img = (t.img || zona) ? `<img src="${esc(t.img || `img/zonas/${zona}.jpg`)}" alt="" loading="lazy" decoding="async">` : '';
     return `<article class="card" data-bk="${esc(t.n)}" data-bk-sub="${esc((t.zona || t.ciudad) + ' · ' + (t.que || ''))}">${img}<div class="cuerpo">
       <span class="tipo">${(t.tipos || [t.tipo]).map(tipoEtiqueta).join(' · ')}</span>
       <h3>${esc(t.n)} ${t.jp ? `<span class="jp">${esc(t.jp)}</span>` : ''}</h3>
@@ -655,15 +661,38 @@ function montarReveals() {
   $$('.stats b').forEach((s) => io2.observe(s));
 }
 
+
+// ---------------------------------------------------------------- DIRECTOS (IlloJuan / Grenheir)
+function pintarDirectos() {
+  const cont = $('#directosLista');
+  if (!cont || !DIRECTOS.length) return;
+  const grupos = {};
+  DIRECTOS.forEach((d) => { (grupos[d.q] = grupos[d.q] || []).push(d); });
+  cont.innerHTML = Object.entries(grupos).map(([q, arr]) => `
+    <h3 class="grupo">${esc(q)} · ${arr.length} sitios</h3>
+    <div class="rejilla">${arr.map((d) => `<article class="card" data-bk="${esc(d.n)}" data-bk-sub="${esc(d.ciudad + ' · ' + d.que)}">
+      <div class="cuerpo">
+        <span class="tipo">${esc(d.ciudad)}</span>
+        <h3>${esc(d.n)}</h3>
+        <p>${esc(d.que)}</p>
+        <p class="dir">💬 ${esc(d.por)}</p>
+        <div class="meta">
+          <a class="tag" style="text-decoration:none;color:var(--cyan)" href="${esc(d.vid)}" target="_blank" rel="noopener">▶ Ver el momento</a>
+          ${d.c ? botonMaps(mapsDir(d.c, baseCercana(...d.c).c, 'transit'), 'Cómo llegar') : ''}
+        </div>
+      </div></article>`).join('')}</div>`).join('');
+}
+
 function pintarCreditos() {
   const cont = $('#footDatos');
   if (!cont) return;
-  const filas = Object.entries(CREDITOS)
+  const todos = { ...CREDITOS, ...CREDITOS_ZONAS };
+  const filas = Object.entries(todos)
     .map(([k, v]) => `<li>${esc(k)} — ${esc(v.autor || 'anónimo')} · ${esc(v.licencia || '')} · ${esc(v.fuente || '')}</li>`)
     .join('');
   cont.innerHTML = `Datos verificados el 28-nov-2026 ·
     <details style="display:inline-block;margin-left:8px">
-      <summary style="cursor:pointer;display:inline">Fotos (${Object.keys(CREDITOS).length})</summary>
+      <summary style="cursor:pointer;display:inline">Fotos (${Object.keys(todos).length})</summary>
       <ul style="font-size:15px;margin:8px 0 0;padding-left:18px;max-width:70ch">${filas}</ul>
     </details>`;
 }
@@ -678,6 +707,7 @@ pintarFichas(COMIDA_DATA, $('#comidaLista'));
 pintarFichas(FIESTA_DATA, $('#fiestaLista'));
 pintarTiendas();
 pintarVideos();
+pintarDirectos();
 pintarPresupuesto();
 pintarChecklist();
 montarCumple();

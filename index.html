@@ -341,9 +341,9 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 #buscarRes small{display:block;color:var(--muted);font-size:15px}
 
 /* ============ TIENDAS ============ */
-#tiendas .tipo{font-family:var(--f-mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow)}
-#tiendas .jp{font-family:var(--f-mono);font-size:15px;color:var(--muted)}
-#tiendas .dir{font-size:15px;color:var(--muted)}
+.tipo{font-family:var(--f-mono);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow)}
+.jp{font-family:var(--f-mono);font-size:15px;color:var(--muted)}
+.dir{font-size:15px;color:var(--muted)}
 #tiendas .card.dest{cursor:pointer;transition:border-color .2s,transform .2s}
 #tiendas .card.dest:hover{border-color:var(--accent)}
 
@@ -561,11 +561,24 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
     </div>
   </section>
 
+  <section id="directos">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="kicker">07 — Directos</p>
+          <h2>Lo que petó en Japón</h2>
+          <p class="sub">IlloJuan (Osaka, Nara, Kioto y Tokio, oct-2024) y Grenheir, que cruzó el país con 100 $. Los sitios que salieron en sus vídeos, con el clip y la ruta desde tu casa.</p>
+        </div>
+      </div>
+      <div id="directosLista"></div>
+    </div>
+  </section>
+
   <section id="presupuesto">
     <div class="wrap">
       <div class="head">
         <div>
-          <p class="kicker">07 — Dinero</p>
+          <p class="kicker">08 — Dinero</p>
           <h2>Cuánto cuesta</h2>
           <p class="sub">Sin vuelos (ya pagados) ni alojamiento. Tres bloques: ruta, días libres y vídeos.</p>
         </div>
@@ -590,11 +603,12 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
     <div class="wrap">
       <div class="head">
         <div>
-          <p class="kicker">08 — Reservas</p>
+          <p class="kicker">09 — Reservas</p>
           <h2>Lo que falta por cerrar</h2>
           <p class="sub">Lo marcado en rojo caduca. Cada línea tiene su enlace directo de reserva.</p>
         </div>
       </div>
+      <div class="panel" id="avisos" style="margin-bottom:16px"></div>
       <div id="checkBarra"><div class="b"><i id="checkFill"></i></div><div id="checkTxt">0 / 0</div></div>
       <div id="checkLista"></div>
     </div>
@@ -603,7 +617,7 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   <section id="cumple">
     <div class="wrap">
       <div class="caja">
-        <p class="kicker">09 — Sorpresa</p>
+        <p class="kicker">10 — Sorpresa</p>
         <h2>El plan del cumple</h2>
         <p class="sub" style="margin-inline:auto">Esto no lo ve Marc. Contraseña, por favor.</p>
         <input id="passCumple" type="password" placeholder="Contraseña" autocomplete="off" aria-label="Contraseña">
