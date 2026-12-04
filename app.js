@@ -122,7 +122,7 @@ function pintarFichas(datos, cont) {
     const dest = coordsDe(x.maps);
     const base = dest ? baseCercana(...dest) : BASES[0];
     const img = x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async">` : '';
-    out.push(`<article class="card">${img}<div class="cuerpo">
+    out.push(`<article class="card" data-bk="${esc(x.tit)}" data-bk-sub="${esc(x.desc || '')}">${img}<div class="cuerpo">
       <h3>${esc(x.tit)}</h3><p>${esc(x.desc || '')}</p>
       <div class="meta">
         ${x.precio ? `<span class="tag p">${esc(x.precio)}</span>` : ''}
@@ -139,7 +139,7 @@ function pintarVideos() {
   const cont = $('#videosLista');
   cont.innerHTML = VIDEOS.map((v, i) => {
     const ok = !!hecho[i];
-    return `<article class="card ${ok ? 'hecho' : ''}" data-i="${i}" style="${ok ? 'opacity:.55' : ''}">
+    return `<article class="card ${ok ? 'hecho' : ''}" data-i="${i}" style="${ok ? 'opacity:.55' : ''}" data-bk="${esc(v.t)}" data-bk-sub="${esc((v.d || '') + ' · ' + (v.f || ''))}">
       <div class="cuerpo">
         <div class="kicker" style="margin:0">${esc(v.d || '')} · ${esc(v.f || '')}</div>
         <h3>${esc(v.t)}</h3>
@@ -195,7 +195,7 @@ function pintarChecklist() {
         const [emoji, titulo, desc, coste, hecho, link, maps, textoLink] = it;
         const i = idx++;
         const ok = guardado[i] ?? !!hecho;
-        return `<div class="item ${ok ? 'hecho' : ''} ${!ok && coste !== '—' ? 'pend' : ''}" data-i="${i}">
+        return `<div class="item ${ok ? 'hecho' : ''} ${!ok && coste !== '—' ? 'pend' : ''}" data-i="${i}" data-bk="${esc(titulo)}" data-bk-sub="${esc(desc)}">
           <input type="checkbox" ${ok ? 'checked' : ''} aria-label="${esc(titulo)}">
           <div><div class="t">${esc(emoji)} ${esc(titulo)}</div><div class="d">${esc(desc)}
             ${link ? ` · <a href="${esc(link)}" target="_blank" rel="noopener">${esc(textoLink || 'reservar')}</a>` : ''}
@@ -382,6 +382,18 @@ function pintarHoy() {
     card.classList.add('flash');
     setTimeout(() => card.classList.remove('flash'), 1800);
   });
+}
+
+// ---------------------------------------------------------------- LUCES DE NAVIDAD
+function pintarLuces() {
+  const cont = $('#luces');
+  if (!cont) return;
+  const luces = MAPS_DATA.filter((x) => x.t === 'light');
+  cont.innerHTML = `<span class="tag" style="border:0;padding-left:0">🎄 Navidad gratis:</span>` +
+    luces.map((x) => {
+      const base = baseCercana(...x.c);
+      return `<a class="tag" style="text-decoration:none;color:inherit" href="${esc(mapsDir(x.c, base.c, 'transit'))}" target="_blank" rel="noopener">${esc(x.n)} · ${esc(x.d)}</a>`;
+    }).join('');
 }
 
 // ---------------------------------------------------------------- MAPA v31 (filtros + ruta del día)
@@ -573,6 +585,7 @@ function montarBusqueda() {
   const recolectar = () => { items = $$('[data-bk]').map((el) => ({ el, t: el.dataset.bk || '', s: el.dataset.bkSub || '' })).filter((x) => x.t); };
   setTimeout(recolectar, 400);
   function pintar() {
+    if ($$('[data-bk]').length !== items.length) recolectar();
     const q = norm(input.value).trim();
     if (q.length < 2) { res.classList.remove('on'); res.innerHTML = ''; return; }
     const hits = items.filter((x) => norm(x.t).includes(q) || norm(x.s).includes(q)).slice(0, 10);
@@ -658,6 +671,7 @@ function pintarCreditos() {
 // ---------------------------------------------------------------- INIT
 document.body.classList.remove('nojs');
 pintarHoy();
+pintarLuces();
 pintarRuta();
 pintarMapa();
 pintarFichas(COMIDA_DATA, $('#comidaLista'));
