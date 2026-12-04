@@ -627,6 +627,8 @@ function montarReveals() {
     ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   $$('.aparece').forEach((el) => io.observe(el));
+  // red de seguridad: nada se queda invisible si el observer no dispara
+  setTimeout(() => $$('.aparece:not(.in)').forEach((el) => el.classList.add('in')), 2500);
 
   const prog = $('#prog');
   if (prog) {
