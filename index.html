@@ -98,6 +98,20 @@ html[data-tema="dia"].sin3d #escena{
     linear-gradient(90deg,rgba(244,239,230,.97) 0%,rgba(244,239,230,.88) 40%,rgba(244,239,230,.42) 70%,rgba(244,239,230,.58) 100%),
     url("img/fotos/fushimi.jpg")
 }
+/* en el movil la foto es vertical: degradado de arriba a abajo y foco en el tunel */
+@media (max-width:900px){
+  html.sin3d #escena{
+    background-image:
+      linear-gradient(180deg,rgba(11,14,20,.34) 0%,rgba(11,14,20,.14) 22%,rgba(11,14,20,.72) 55%,rgba(11,14,20,.96) 100%),
+      url("img/fotos/fushimi.jpg");
+    background-position:0 0,72% 42%
+  }
+  html[data-tema="dia"].sin3d #escena{
+    background-image:
+      linear-gradient(180deg,rgba(244,239,230,.34) 0%,rgba(244,239,230,.20) 22%,rgba(244,239,230,.82) 55%,rgba(244,239,230,.97) 100%),
+      url("img/fotos/fushimi.jpg")
+  }
+}
 main{position:relative;z-index:1}
 section{position:relative;padding:clamp(56px,7vh,110px) 0;border-top:1px solid var(--line)}
 .wrap{width:var(--wrap);margin-inline:auto;padding-inline:clamp(14px,2vw,28px)}
