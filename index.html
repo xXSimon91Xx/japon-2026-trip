@@ -39,6 +39,8 @@
 html[data-tema="dia"]{
   --bg:#f4efe6; --bg2:#eae3d6; --panel:rgba(11,14,20,.045);
   --ink:#14171f; --muted:rgba(20,23,31,.74); --line:rgba(20,23,31,.18);
+  /* acentos legibles sobre crema: #f5c518 daba 1,42:1 y #ff3b5c 3,04:1 */
+  --yellow:#8a6200; --red:#c4183a;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -53,7 +55,7 @@ a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 ::selection{background:var(--red);color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:fixed;left:12px;top:-60px;z-index:999;background:var(--yellow);color:#0b0e14;
+.skip{position:fixed;left:12px;top:-60px;z-index:999;background:#f5c518;color:#0b0e14;
   padding:12px 18px;border-radius:8px;font-weight:700;text-decoration:none}
 .skip:focus{top:12px}
 
@@ -84,6 +86,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 #escena{position:fixed;inset:0;width:100%;height:100vh;z-index:0;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 20%,#141926 0%,#0b0e14 62%,#07080c 100%)}
 html[data-tema="dia"] #escena{background:radial-gradient(120% 90% at 50% 20%,#fbf7ee 0%,#efe7d8 60%,#e4dac8 100%)}
+/* Sin 3D (móvil, reducir-movimiento o fallo del CDN): póster real, no un hueco */
+html.sin3d #escena{
+  background-image:
+    linear-gradient(90deg,rgba(11,14,20,.96) 0%,rgba(11,14,20,.80) 40%,rgba(11,14,20,.34) 68%,rgba(11,14,20,.50) 100%),
+    url("img/fotos/fushimi.jpg");
+  background-size:cover;background-position:center 38%;background-repeat:no-repeat
+}
+html[data-tema="dia"].sin3d #escena{
+  background-image:
+    linear-gradient(90deg,rgba(244,239,230,.97) 0%,rgba(244,239,230,.88) 40%,rgba(244,239,230,.42) 70%,rgba(244,239,230,.58) 100%),
+    url("img/fotos/fushimi.jpg")
+}
 main{position:relative;z-index:1}
 section{position:relative;padding:clamp(56px,7vh,110px) 0;border-top:1px solid var(--line)}
 .wrap{width:var(--wrap);margin-inline:auto;padding-inline:clamp(14px,2vw,28px)}

@@ -9,8 +9,12 @@ const MOVIL = matchMedia('(max-width: 900px)').matches || (navigator.hardwareCon
 if (!REDUCIDO && !MOVIL) {
   iniciar().catch((e) => {
     window.__escenaError = e && e.message ? e.message : String(e);
+    document.documentElement.classList.add('sin3d');
     console.warn('[escena] no se pudo iniciar:', window.__escenaError);
   });
+} else {
+  // móvil o "reducir movimiento": el hero usa el póster estático
+  document.documentElement.classList.add('sin3d');
 }
 
 async function iniciar() {
