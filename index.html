@@ -355,12 +355,15 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 
 /* ============ RESPONSIVE ============ */
 @media (max-width:980px){
-  #nav{flex-wrap:wrap;row-gap:4px;padding-block:8px}
+  /* en móvil el menú no se queda pegado: ocupa su espacio y se va con el scroll */
+  #nav{position:static;flex-wrap:wrap;row-gap:4px;padding-block:8px}
   #nav .marca{order:1}
   #buscarWrap{order:2;margin-left:auto}
+  #buscar{width:104px}
   #btnTema{order:3}
   #navlinks{order:4;flex:1 1 100%;flex-wrap:wrap;justify-content:flex-start;overflow:visible;gap:2px}
-  #navlinks a{padding:8px 11px;min-height:44px}
+  #navlinks a{padding:7px 10px;min-height:44px}
+  #hero{padding-top:26px}
   .diacard{flex:0 0 min(86vw,420px)}
   #ruta .rail{position:relative;top:auto;z-index:1}
   #ruta .rail .barra{display:none}
