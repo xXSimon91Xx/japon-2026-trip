@@ -18,7 +18,7 @@ if (!REDUCIDO && !MOVIL) {
 }
 
 async function iniciar() {
-  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  const THREE = await import('./vendor/three.module.min.js');
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));

@@ -498,6 +498,16 @@ function pintarMapa() {
   capa = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
     attribution: 'Tiles &copy; Esri &mdash; OpenStreetMap', maxZoom: 19,
   }).addTo(mapa);
+  // red de seguridad: si Esri no responde (wifi de hotel, roaming), se cambia sola a OSM
+  let fallosTile = 0, enOsm = false;
+  capa.on('tileerror', () => {
+    if (enOsm || ++fallosTile < 3) return;
+    enOsm = true;
+    mapa.removeLayer(capa);
+    capa = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap', maxZoom: 19,
+    }).addTo(mapa);
+  });
   capaPuntos = L.layerGroup().addTo(mapa);
   capaRuta = L.layerGroup().addTo(mapa);
 
