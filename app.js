@@ -415,7 +415,8 @@ function catalogo() {
   POIS.forEach((x) => out.push({ n: `${x.f} ${x.n}`, d: x.d, c: [x.lat, x.lng], cat: IDEAS.test(x.n) ? 'idea' : 'spot' }));
   TIENDAS.forEach((t) => {
     if (!t.c) return;
-    out.push({ n: t.n, d: `${t.zona || t.ciudad} · ${t.que || ''}`, c: t.c, cat: (t.tipo === 'friki' || t.tipo === 'cartas') ? 'friki' : 'tienda' });
+    const tipos = t.tipos || [t.tipo];
+    out.push({ n: t.n, d: `${t.zona || t.ciudad} · ${t.que || ''}`, c: t.c, cat: (tipos.includes('friki') || tipos.includes('cartas')) ? 'friki' : 'tienda' });
   });
   STREAMERS.forEach((x) => { if (x.c) out.push({ n: x.n, d: x.que || '', c: x.c, cat: 'spot' }); });
   return out.filter((x) => x.c);
