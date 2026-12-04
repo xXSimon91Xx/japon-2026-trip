@@ -316,6 +316,19 @@ footer .f{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 .tramo .tx small{font-size:15px;color:var(--muted)}
 .btn.mini{min-height:44px;padding:8px 13px;font-size:15px}
 
+/* ============ PLAN ESPECIAL (cena / cumple) ============ */
+.especial{border:1px solid color-mix(in srgb,var(--yellow) 45%,var(--line));border-radius:12px;
+  padding:14px 16px;background:color-mix(in srgb,var(--yellow) 6%,transparent);position:relative;z-index:1}
+.especial .tt{font-family:var(--f-mono);font-size:15px;letter-spacing:.14em;color:var(--yellow)}
+.especial .opciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}
+.opcion{border:1px solid var(--line);border-radius:10px;padding:12px;background:color-mix(in srgb,var(--bg) 62%,transparent);display:flex;flex-direction:column;gap:6px}
+.opcion.rec{border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+.opcion .to{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.opcion .pre{font-family:var(--f-mono);font-size:15px;color:var(--yellow)}
+.opcion p{margin:0;font-size:15px;color:var(--muted)}
+.opcion .res{font-size:15px;color:var(--ink)}
+.opcion .meta{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+
 /* ============ PASO A PASO ============ */
 .pasos{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:color-mix(in srgb,var(--bg) 55%,transparent);position:relative;z-index:1}
 .pasos .tt{font-family:var(--f-mono);font-size:15px;letter-spacing:.16em;color:var(--yellow)}

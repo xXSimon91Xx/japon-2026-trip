@@ -46,7 +46,7 @@ export const ANCLAS = {
 export const RUTA_DIA = {
   1:  { modo: 'transit', origen: 'kix',   destino: 'namba',      paradas: ['dotonbori'], tickets: [] },
   2:  { modo: 'walking', origen: 'base',  destino: 'hozenji',    paradas: ['kuromon', 'umedaSky'],
-        tickets: [{ t: 'Cena especial 20:00', u: '#checklist' }] },
+        tickets: [{ t: 'Cena 11 · Chibo 19:00', u: 'https://s.tabelog.com/en/osaka/A2701/A270202/27002621' }] },
   3:  { modo: 'transit', origen: 'kix',   destino: 'base',       paradas: ['namba'], tickets: [{ t: 'Karaoke Kan 6 pax', u: 'https://www.karaokekan.jp/' }] },
   4:  { modo: 'transit', origen: 'base',  destino: 'gion',       paradas: ['fushimi'], tickets: [] },
   5:  { modo: 'transit', origen: 'base',  destino: 'kinkakuji',  paradas: ['arashiyama'], tickets: [] },
@@ -268,68 +268,434 @@ export const ANCLA_NOMBRE = {
  "baseTokio": "Casa Tokio"
 };
 
+// Planes especiales (cena del 11 y cumple del 28)
+export const ESPECIALES = {
+ "2": {
+  "titulo": "Cena especial del cumple (viernes 11)",
+  "sub": "Sin wagyu: 3 opciones de 3.000-5.000¥ por persona, con reserva.",
+  "opciones": [
+   {
+    "n": "Chibo Sennichimae (teppan)",
+    "p": "3.000-4.000¥/pax",
+    "r": "Sí, Tabelog u 050-1808-2098",
+    "w": "Casa matriz de 1973, cocinero delante, aceptan celebración. Recomendada.",
+    "u": "https://s.tabelog.com/en/osaka/A2701/A270202/27002621",
+    "c": [
+     34.6653,
+     135.5023
+    ],
+    "rec": true
+   },
+   {
+    "n": "Yakiniku Rikimaru (buffet 120 min)",
+    "p": "4.928¥/pax con nomihodai",
+    "r": "Sí, Tabelog/Hot Pepper",
+    "w": "Parrilla propia en mesa box para 2-4. Festivo y privado.",
+    "u": "https://tabelog.com/osaka/A2701/A270202/27129032/dtlmenu",
+    "c": [
+     34.6687,
+     135.5026
+    ]
+   },
+   {
+    "n": "Aloha Table (Abeno Harukas 14F)",
+    "p": "3.500-4.500¥/pax",
+    "r": "Sí, Hot Pepper",
+    "w": "Vistas nocturnas de Tennoji y plato de aniversario (encargar 1 día antes).",
+    "u": "https://www.hotpepper.jp/strJ001039954",
+    "c": [
+     34.6456,
+     135.5136
+    ]
+   }
+  ]
+ },
+ "19": {
+  "titulo": "Cumple de Adrià y Erik (lunes 28)",
+  "sub": "Plan completo para 6: mirador gratis, tarta, cena y karaoke. ~8.300¥/pax (versión ajustada ~5.100¥).",
+  "opciones": [
+   {
+    "n": "Tarta: Shinjuku Takano",
+    "p": "3.672¥ la de 15 cm (4-6 pax)",
+    "r": "Por teléfono 03-5363-1451 antes del 23 dic",
+    "w": "Lumine Est B1. Pedir plato con «Adrià & Erik».",
+    "u": "https://okashi-daisuki.com/cake-shinjuku",
+    "c": [
+     35.692,
+     139.701
+    ]
+   },
+   {
+    "n": "Cena: Torikizoku Shinjuku Este",
+    "p": "4.100¥/pax (2 h + nomihodai)",
+    "r": "Obligatoria, mín. 4 personas",
+    "w": "Todo a 410¥, sin otoshi. El más predecible para 6.",
+    "u": "https://www.hontojapan.com/torikizoku",
+    "c": [
+     35.6938,
+     139.704
+    ]
+   },
+   {
+    "n": "Karaoke: Big Echo Shibuya",
+    "p": "3.580¥ + 1 bebida",
+    "r": "Recomendable en diciembre",
+    "w": "24 h, dejan entrar la tarta. Aquí se soplan las velas.",
+    "u": "https://big-echo.jp",
+    "c": [
+     35.6604,
+     139.6993
+    ]
+   }
+  ],
+  "ojo": "La Blue Cave de Shibuya termina el 27 dic: el 28 ya no está. Las luces que siguen son Shinjuku Minamirumi (hasta las 24:00)."
+ }
+};
+
 // Paso a paso por día: «somos tontos, solo seguir»
 export const PASOS = {
- "1": [
+ "4": [
   {
-   "i": "🛬",
-   "t": "Al salir de la aduana sigue las flechas de «Train» (Nankai). Está en la planta 2 del edificio de llegadas."
+   "i": "🚶",
+   "t": "8:00 — sal de casa y camina 10 min a Namba (o 8 a Nipponbashi)."
   },
   {
    "i": "🎫",
-   "t": "Compra en la máquina el billete Nankai a Namba: 970¥. Si ya tienes ICOCA, pásala y listo."
+   "t": "Compra en la máquina: JR a Kioto 580¥ por persona. Para 6: elige 6 pasajeros y paga 3.480¥ de una vez."
   },
   {
    "i": "🚆",
-   "t": "Tren Nankai línea Namba, dirección Namba. ~45 min. Bájate en la última parada (Namba)."
-  },
-  {
-   "i": "🚶",
-   "t": "Sal por la salida norte y camina 12 min hasta Kōzu 3-12-30. Lleva Maps abierto con la ruta del día."
-  },
-  {
-   "i": "🧳",
-   "t": "Con maleta grande: taxi desde Namba ~1.200¥ (5 min) o consigna en la estación."
-  }
- ],
- "2": [
-  {
-   "i": "🥐",
-   "t": "8:30 — sal de casa y camina 10 min a Kuromon Ichiba. Desayuno: uni, wagyu a la plancha, fresas."
-  },
-  {
-   "i": "🥞",
-   "t": "11:00 — Okonomiyaki Mizuno (Dotonbori). Walk-in: llega antes de las 11 o espera 40 min."
+   "t": "Tren JR Special Rapid dirección Kyoto (andenes 5-6). 29 min. Bájate en Kyoto Station."
   },
   {
    "i": "🚇",
-   "t": "Metro Midosuji Namba → Umeda (5 min, 240¥). Sube a Umeda Sky a las 16:00 para el atardecer (16:50)."
+   "t": "Dentro de la estación, JR Nara Line 2 paradas hasta Inari (150¥) — o metro Karasuma a Fushimi Inari."
   },
   {
-   "i": "🍽️",
-   "t": "20:00 — Cena especial de cumple en Hozenji Yokocho (2 pax). Mira la ficha del día en Reservas."
+   "i": "⛩️",
+   "t": "Fushimi Inari gratis y abierto 24 h. Sube hasta Yotsutsuji (30 min) y vuelve por el mismo camino."
   },
   {
-   "i": "🏮",
-   "t": "Después: paseo por Hozenji Yokocho y vuelta andando a casa (15 min)."
+   "i": "⛩️",
+   "t": "Vuelve a Kioto y coge Keihan hasta Gion-Shijo (210¥). Kiyomizu-dera y Hanamikoji a pie."
+  },
+  {
+   "i": "🍜",
+   "t": "Cena en Gion y vuelta a Osaka: último tren ~23:30 (JR 580¥)."
   }
  ],
- "3": [
+ "5": [
   {
-   "i": "✈️",
-   "t": "Los 4 aterrizan en KIX a las 12:00. Quedamos en Namba a las 14:30 (salida norte)."
+   "i": "🚇",
+   "t": "8:00 — metro Midosuji de Namba a Umeda (240¥, 8 min)."
   },
   {
    "i": "🚆",
-   "t": "Simon y Marc: Nankai desde Namba a KIX 11:30 para recibirles (45 min)."
+   "t": "Hankyu a Katsura y cambio a la línea Arashiyama: 410¥, 45 min en total."
   },
   {
-   "i": "🏠",
-   "t": "Dejar maletas en casa y bajar a comer a Namba."
+   "i": "🎋",
+   "t": "Bosque de bambú (gratis) → puente Togetsukyo → parque de los monos (600¥)."
+  },
+  {
+   "i": "🚂",
+   "t": "Si quedan plazas, tren turístico Sagano (880¥) de vuelta a Kameoka."
+  },
+  {
+   "i": "🍜",
+   "t": "Vuelta a Umeda y cena por la zona (okonomiyaki o ramen)."
+  }
+ ],
+ "6": [
+  {
+   "i": "🚶",
+   "t": "8:30 — camina 10 min a Osaka-Namba."
+  },
+  {
+   "i": "🎫",
+   "t": "Kintetsu a Kintetsu-Nara: 680¥ por persona. En la máquina: English → 6 pasajeros → Nara."
+  },
+  {
+   "i": "🚆",
+   "t": "Tren express 40 min. Bájate en Kintetsu-Nara (última parada)."
+  },
+  {
+   "i": "🦌",
+   "t": "Salida norte, 5 min andando al parque. Galletas de ciervo 200¥."
+  },
+  {
+   "i": "⛩️",
+   "t": "Todai-ji: 800¥ la sala del Gran Buda. Vuelve a Osaka sobre las 17:00."
+  }
+ ],
+ "7": [
+  {
+   "i": "🚇",
+   "t": "Metro a Tanimachi 4-chome y andar 10 min al castillo (600¥ la torre)."
+  },
+  {
+   "i": "🏯",
+   "t": "Castillo + parque, 2-3 h tranquilas."
+  },
+  {
+   "i": "🚇",
+   "t": "Metro a Dobutsuen-mae para Shinsekai."
+  },
+  {
+   "i": "🍢",
+   "t": "Kushikatsu en Daruma y paseo por Tsutenkaku."
+  }
+ ],
+ "8": [
+  {
+   "i": "⏰",
+   "t": "6:45 — sal de casa. El parque abre a las 8:00 y hay cola."
+  },
+  {
+   "i": "🚆",
+   "t": "JR Loop a Universal City (180¥, 20 min) o metro + ferry."
+  },
+  {
+   "i": "🎢",
+   "t": "Entra con el QR de USJ ya comprado. Ve directo a Super Nintendo World (timed entry)."
+  },
+  {
+   "i": "🍔",
+   "t": "Come dentro del parque y quédate hasta el cierre."
+  }
+ ],
+ "9": [
+  {
+   "i": "🚇",
+   "t": "Metro Chuo de Namba a Osakako (280¥, 20 min)."
+  },
+  {
+   "i": "🐋",
+   "t": "Kaiyukan: 2.700¥. 2-3 h. Tiburón ballena y nutrias."
+  },
+  {
+   "i": "🎡",
+   "t": "Tempozan: noria (800¥) y museo si apetece."
+  },
+  {
+   "i": "🐡",
+   "t": "Cena de fugu en Namba (2.000-4.000¥)."
+  }
+ ],
+ "10": [
+  {
+   "i": "🚶",
+   "t": "10 min andando desde casa a Nipponbashi (Den Den Town)."
+  },
+  {
+   "i": "🃏",
+   "t": "Mandarake Grand Chaos, Surugaya y Super Potato (retro)."
+  },
+  {
+   "i": "🍢",
+   "t": "Comer en Kuromon (a 5 min) y volver andando."
+  }
+ ],
+ "11": [
+  {
+   "i": "🚇",
+   "t": "Metro Midosuji de Namba a Shinsaibashi (240¥)."
+  },
+  {
+   "i": "🛍️",
+   "t": "Ame-mura: JAM (barato, empieza aquí), Flamingo y Triangle Park."
+  },
+  {
+   "i": "🛍️",
+   "t": "Horie: Hedy y ACORN. Shinsaibashi: United Arrows en PARCO."
   },
   {
    "i": "🎤",
-   "t": "22:00 — Karaoke Kan Namba, sala de 6. Cuesta 1.500¥/2h por persona."
+   "t": "22:00 — Karaoke Kan Namba (1.500¥/2h) o izakaya en Ura-Namba."
+  }
+ ],
+ "12": [
+  {
+   "i": "🧳",
+   "t": "Mañana: compras de última hora y lavadora si hace falta."
+  },
+  {
+   "i": "♨️",
+   "t": "Spa World (1.500¥) o Solaniwa Onsen por la tarde."
+  },
+  {
+   "i": "🍜",
+   "t": "Cena de despedida en Dotonbori y maletas hechas antes de dormir."
+  }
+ ],
+ "13": [
+  {
+   "i": "⏰",
+   "t": "9:30 — todo empaquetado. 10:00 salimos: el check-out es a las 11:00 y ya no volvemos."
+  },
+  {
+   "i": "🚇",
+   "t": "Metro Midosuji a Shin-Osaka (280¥, 15 min)."
+  },
+  {
+   "i": "🎫",
+   "t": "Nozomi reservado en SmartEX: 2 grupos (3+3) con 10 min de diferencia. Pasa el QR por el torno de Shinkansen."
+  },
+  {
+   "i": "🚄",
+   "t": "2 h 30 hasta Tokyo Station. Asiento E = lado del Monte Fuji."
+  },
+  {
+   "i": "🧳",
+   "t": "Consigna en Tokyo Station (~700¥) hasta el check-in. Come en Ramen Street."
+  },
+  {
+   "i": "🏠",
+   "t": "16:00 — check-in en Nishi-Shinjuku (no antes). JR Chuo a Shinjuku (210¥)."
+  },
+  {
+   "i": "🏮",
+   "t": "Noche: Kabukicho, Golden Gai y Omoide Yokocho."
+  }
+ ],
+ "14": [
+  {
+   "i": "🚆",
+   "t": "JR Yamanote a Harajuku (210¥, 10 min)."
+  },
+  {
+   "i": "🛍️",
+   "t": "Takeshita, Laforet, BerBerJin y Cat Street."
+  },
+  {
+   "i": "🎫",
+   "t": "15:30 — Shibuya Sky (reservar online, ~2.500¥). Atardecer 16:30."
+  },
+  {
+   "i": "🌃",
+   "t": "Cruce de Shibuya, Center Gai y karaoke. Luces de Roppongi en metro."
+  }
+ ],
+ "15": [
+  {
+   "i": "🚇",
+   "t": "Metro a Asakusa (260¥). Senso-ji a las 8:00, vacío."
+  },
+  {
+   "i": "🏮",
+   "t": "Nakamise y paseo por el río Sumida."
+  },
+  {
+   "i": "🚆",
+   "t": "JR Sobu a Akihabara (170¥). Mandarake, Super Potato, Card Rush y gachapon."
+  },
+  {
+   "i": "🎄",
+   "t": "Nochebuena: izakaya y luces de Tokyo Midtown."
+  }
+ ],
+ "16": [
+  {
+   "i": "🎫",
+   "t": "teamLab Borderless (Azabudai Hills) con entrada reservada para las 10:00."
+  },
+  {
+   "i": "🚇",
+   "t": "Metro a Roppongi/Kamiyacho (210¥). 2-3 h dentro."
+  },
+  {
+   "i": "🚝",
+   "t": "Yurikamome a Odaiba (390¥): Rainbow Bridge, Gundam y playa."
+  },
+  {
+   "i": "🍽️",
+   "t": "Cena de Navidad en Odaiba."
+  }
+ ],
+ "17": [
+  {
+   "i": "🚆",
+   "t": "Keio Inokashira desde Shibuya a Shimokitazawa (430¥, 10 min)."
+  },
+  {
+   "i": "🛍️",
+   "t": "Flamingo y New York Joe. Entre semana hay menos gente."
+  },
+  {
+   "i": "🚆",
+   "t": "JR Chuo a Koenji (170¥): Whistler y Super Old."
+  },
+  {
+   "i": "🍜",
+   "t": "Cena en Koenji (ramen o izakaya de barrio)."
+  }
+ ],
+ "18": [
+  {
+   "i": "⏰",
+   "t": "5:30 — metro a Tsukiji (210¥). A las 6:00 está vivo."
+  },
+  {
+   "i": "🍣",
+   "t": "Desayuno de sushi en el mercado exterior y tamagoyaki."
+  },
+  {
+   "i": "🚶",
+   "t": "Andando a Ginza (15 min): Issey Miyake, Dover Street Market, Uniqlo."
+  },
+  {
+   "i": "🌶️",
+   "t": "Noche: Mouko Tanmen Nakamoto nivel 10 en Shinjuku (960¥)."
+  }
+ ],
+ "19": [
+  {
+   "i": "🎂",
+   "t": "15:45 — mirador gratis del Ayuntamiento de Tokio (202 m, última entrada 21:30). Atardecer 16:40."
+  },
+  {
+   "i": "🍰",
+   "t": "17:00 — recoger la tarta en Shinjuku Takano (Lumine Est B1, 3.672¥). Reservada por teléfono antes del 23."
+  },
+  {
+   "i": "🍢",
+   "t": "17:45 — Torikizoku Shinjuku Este: 4.100¥ por 2 h de comida y bebida ilimitadas (mín. 4 personas, con reserva)."
+  },
+  {
+   "i": "🎤",
+   "t": "20:30 — karaoke Big Echo Shibuya (3.580¥ free time + 1 bebida). Dejan entrar la tarta."
+  },
+  {
+   "i": "🌃",
+   "t": "23:00 — cruce de Shibuya, foto de grupo y konbini. Luces de Shinjuku Minamirumi hasta las 24:00."
+  }
+ ],
+ "20": [
+  {
+   "i": "🛍️",
+   "t": "Don Quijote y Bic Camera: regalos y lo que falte."
+  },
+  {
+   "i": "🧾",
+   "t": "Guarda TODAS las facturas del tax-free: se reclama en el aeropuerto antes de facturar."
+  },
+  {
+   "i": "🧳",
+   "t": "Maletas y, si pesan, Takkyubin al aeropuerto (2.000-3.000¥)."
+  }
+ ],
+ "21": [
+  {
+   "i": "🕒",
+   "t": "14:30 — sal de casa con todo. N'EX desde Shinjuku a las 15:30 (3.330¥, 75 min)."
+  },
+  {
+   "i": "🧾",
+   "t": "En Narita: reclama el tax-free ANTES de facturar la maleta, con el pasaporte."
+  },
+  {
+   "i": "✈️",
+   "t": "Vuelo 19:00. Escala de 26 h en Shenzhen con hotel gratis (reservado en la web de ZH)."
   }
  ]
 };

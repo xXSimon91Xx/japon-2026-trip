@@ -3,7 +3,7 @@ import {
   ROUTE, BASES, MAPS_DATA, POIS, POI_ORDER, COMIDA_DATA, FIESTA_DATA,
   VIDEOS, TIPS, CHECK_DATA, BUDGET, BUDGET_EXTRA, CREDITOS,
 } from './datos.js';
-import { RUTA_DIA, ANCLAS, ANCLA_NOMBRE, TIENDAS, DIRECTOS, STREAMERS, ZONA_IMG, CREDITOS_ZONAS, AVISOS, PASOS } from './datos-plan.js';
+import { RUTA_DIA, ANCLAS, ANCLA_NOMBRE, TIENDAS, DIRECTOS, STREAMERS, ZONA_IMG, CREDITOS_ZONAS, AVISOS, PASOS, ESPECIALES } from './datos-plan.js';
 
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -449,6 +449,21 @@ function pintarHoy() {
         ${t.ticket ? `<a class="btn ghost mini" href="${esc(t.ticket.u)}" target="_blank" rel="noopener">🎫 ${esc(t.ticket.t)}</a>` : ''}
       </div>`).join('')}
     </div>
+    ${ESPECIALES[d] ? `<div class="especial">
+      <b class="tt">${esc(ESPECIALES[d].titulo)}</b>
+      <p class="sub" style="margin:4px 0 10px;font-size:15px">${esc(ESPECIALES[d].sub || '')}</p>
+      <div class="opciones">${(ESPECIALES[d].opciones || []).map((o) => `<article class="opcion ${o.rec ? 'rec' : ''}">
+        <div class="to"><b>${esc(o.n)}</b>${o.rec ? '<span class="tag p">recomendada</span>' : ''}</div>
+        <div class="pre">${esc(o.p)}</div>
+        <p>${esc(o.w)}</p>
+        <div class="res">📞 ${esc(o.r)}</div>
+        <div class="meta">
+          ${o.u ? `<a class="tag" style="text-decoration:none;color:var(--cyan)" href="${esc(o.u)}" target="_blank" rel="noopener">Reservar / ver</a>` : ''}
+          ${o.c ? botonMaps(mapsDir(o.c, BASES[0].c, 'walking'), 'Cómo llegar') : ''}
+        </div>
+      </article>`).join('')}</div>
+      ${ESPECIALES[d].ojo ? `<p class="tag x" style="margin:10px 0 0;display:inline-block">⚠️ ${esc(ESPECIALES[d].ojo)}</p>` : ''}
+    </div>` : ''}
     ${(PASOS[d] || []).length ? `<div class="pasos">
       <b class="tt">PASO A PASO</b>
       <ol>${PASOS[d].map((p) => `<li><span class="ic">${p.i || '•'}</span><span>${esc(p.t)}</span></li>`).join('')}</ol>
