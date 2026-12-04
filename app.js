@@ -458,8 +458,8 @@ function pintarHoy() {
     ${ESPECIALES[d] ? `<div class="especial">
       <b class="tt">${esc(ESPECIALES[d].titulo)}</b>
       <p class="sub" style="margin:4px 0 10px;font-size:15px">${esc(ESPECIALES[d].sub || '')}</p>
-      <div class="opciones">${(ESPECIALES[d].opciones || []).map((o) => `<article class="opcion ${o.rec ? 'rec' : ''}">
-        <div class="to"><b>${esc(o.n)}</b>${o.rec ? '<span class="tag p">recomendada</span>' : ''}</div>
+      <div class="opciones">${(ESPECIALES[d].opciones || []).map((o) => `<article class="opcion ${o.rec || o.sel ? 'rec' : ''}">
+        <div class="to"><b>${esc(o.n)}</b>${o.sel ? '<span class="tag" style="color:var(--green);border-color:var(--green)">elegida</span>' : o.rec ? '<span class="tag p">recomendada</span>' : ''}</div>
         <div class="pre">${esc(o.p)}</div>
         <p>${esc(o.w)}</p>
         <div class="res">📞 ${esc(o.r)}</div>

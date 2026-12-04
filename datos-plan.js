@@ -223,6 +223,10 @@ export const AVISOS = [
  {
   "t": "Daikoku PA no se hace en tren",
   "d": "El aparcamiento de coches tuneados de Futo solo tiene sentido con coche de alquiler o tour; en taxi la vuelta es carísima y la policía desaloja a menudo."
+ },
+ {
+  "t": "WiFi: recoger en KIX antes de salir",
+  "d": "Mostrador «Global WiFi x NINJA WiFi», Terminal 1 planta 1 (llegadas internacionales), 6:00-23:00. Pasaporte + pedido 1259284. Son 2 routers; devolverlos en el mostrador de Narita T1 (o buzón) antes de pasar el control."
  }
 ];
 
@@ -272,7 +276,7 @@ export const ANCLA_NOMBRE = {
 export const ESPECIALES = {
  "2": {
   "titulo": "Cena especial del cumple (viernes 11)",
-  "sub": "Sin wagyu: 3 opciones de 3.000-5.000¥ por persona, con reserva.",
+  "sub": "ELEGIDA: Chibo Sennichimae, 19:00 del viernes 11. 3.000-4.000¥/pax. Reserva en Tabelog.",
   "opciones": [
    {
     "n": "Chibo Sennichimae (teppan)",
@@ -284,7 +288,8 @@ export const ESPECIALES = {
      34.6653,
      135.5023
     ],
-    "rec": true
+    "rec": true,
+    "sel": true
    },
    {
     "n": "Yakiniku Rikimaru (buffet 120 min)",
@@ -354,10 +359,14 @@ export const ESPECIALES = {
 
 // Paso a paso por día: «somos tontos, solo seguir»
 export const PASOS = {
-"1": [
+ "1": [
   {
    "i": "🛬",
    "t": "Al salir de la aduana sigue las flechas de «Train» (Nankai). Planta 2 del edificio de llegadas."
+  },
+  {
+   "i": "📶",
+   "t": "ANTES DE SALIR: recoge el WiFi en el mostrador «Global WiFi x NINJA WiFi» (planta 1, llegadas internacionales). Abierto 6:00-23:00. Lleva el pasaporte y di el pedido 1259284. Son 2 routers."
   },
   {
    "i": "🎫",
@@ -632,6 +641,10 @@ export const PASOS = {
   {
    "i": "🎫",
    "t": "15:30 — Shibuya Sky (reservar online, ~2.500¥). Atardecer 16:30."
+  },
+  {
+   "i": "💙",
+   "t": "18:00 — Blue Cave de Shibuya (a 5 min del cruce, junto al río): 600.000 LEDs, gratis, hasta las 22:00. Se apaga el 27 dic, así que hoy es EL día."
   },
   {
    "i": "🌃",
