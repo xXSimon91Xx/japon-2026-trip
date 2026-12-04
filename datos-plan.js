@@ -354,6 +354,68 @@ export const ESPECIALES = {
 
 // Paso a paso por día: «somos tontos, solo seguir»
 export const PASOS = {
+"1": [
+  {
+   "i": "🛬",
+   "t": "Al salir de la aduana sigue las flechas de «Train» (Nankai). Planta 2 del edificio de llegadas."
+  },
+  {
+   "i": "🎫",
+   "t": "Máquina de Nankai: English → billete a Namba 970¥. Con ICOCA solo tocas al entrar."
+  },
+  {
+   "i": "🚆",
+   "t": "Tren Nankai dirección Namba, ~45 min. Bájate en la última parada."
+  },
+  {
+   "i": "🚶",
+   "t": "Salida norte y 12 min andando a Kōzu 3-12-30 (abre Maps con la ruta del día)."
+  },
+  {
+   "i": "🧳",
+   "t": "Con maleta grande: taxi desde Namba ~1.200¥ o consigna en la estación."
+  }
+ ],
+ "2": [
+  {
+   "i": "🥐",
+   "t": "8:30 — 10 min andando a Kuromon Ichiba. Desayuno: uni, wagyu a la plancha, fresas."
+  },
+  {
+   "i": "🥞",
+   "t": "11:00 — Okonomiyaki Mizuno (Dotonbori). No acepta reserva: llega a las 11:00."
+  },
+  {
+   "i": "🚇",
+   "t": "Metro Midosuji Namba → Umeda (240¥). Umeda Sky a las 16:00, atardecer 16:50."
+  },
+  {
+   "i": "🍽️",
+   "t": "19:00 — Cena de cumple en Chibo Sennichimae (reservada). Teppan delante de vosotros."
+  },
+  {
+   "i": "🏮",
+   "t": "Después: paseo por Hozenji Yokocho y vuelta andando (15 min)."
+  }
+ ],
+ "3": [
+  {
+   "i": "✈️",
+   "t": "Los 4 aterrizan en KIX a las 12:00. Quedamos en Namba, salida norte, 14:30."
+  },
+  {
+   "i": "🚆",
+   "t": "Simon y Marc: Nankai desde Namba 11:30 a KIX para recibirles (45 min)."
+  },
+  {
+   "i": "🏠",
+   "t": "Maletas en casa y a comer por Namba."
+  },
+  {
+   "i": "🎤",
+   "t": "22:00 — Karaoke Kan Namba, sala de 6: 1.500¥/2h por persona."
+  }
+ ],
  "4": [
   {
    "i": "🚶",
