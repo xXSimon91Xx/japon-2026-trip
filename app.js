@@ -3,7 +3,7 @@ import {
   ROUTE, BASES, MAPS_DATA, POIS, POI_ORDER, COMIDA_DATA, FIESTA_DATA,
   VIDEOS, TIPS, CHECK_DATA, BUDGET, BUDGET_EXTRA, CREDITOS,
 } from './datos.js';
-import { RUTA_DIA, ANCLAS, TIENDAS, DIRECTOS, STREAMERS, ZONA_IMG, CREDITOS_ZONAS, AVISOS } from './datos-plan.js';
+import { RUTA_DIA, ANCLAS, ANCLA_NOMBRE, TIENDAS, DIRECTOS, STREAMERS, ZONA_IMG, CREDITOS_ZONAS, AVISOS } from './datos-plan.js';
 
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -326,6 +326,44 @@ function puntosDelDia(d) {
     .filter(Boolean).filter((x, i, a) => i === 0 || x[0] !== a[i - 1][0] || x[1] !== a[i - 1][1]);
 }
 
+
+// ---------------------------------------------------------------- TRAMOS DEL DÍA (cada pierna con su acción)
+function ticketDeTramo(a, b) {
+  const T = {
+    'base>shinosaka': ['Shinkansen · SmartEX', 'https://smart-ex.jp/en/'],
+    'shinosaka>tokyoSt': ['Shinkansen · SmartEX', 'https://smart-ex.jp/en/'],
+    'tokyoSt>narita': ["N'EX · JR East", 'https://www.jreast.co.jp/e/'],
+    'base>usj': ['USJ · entrada', 'https://www.usj.co.jp/web/en/us'],
+    'baseTokio>teamlab': ['teamLab · entrada', 'https://www.teamlab.art/e/tokyo/'],
+    'base>nara': ['Kintetsu · billete', 'https://www.kintetsu.co.jp/foreign/english/'],
+    'base>gion': ['JR West · billete', 'https://www.westjr.co.jp/global/en/'],
+    'base>kinkakuji': ['Bus Kioto · día', 'https://www.city.kyoto.lg.jp/kotsu/page/0000028337.html'],
+  };
+  const t = T[`${a}>${b}`];
+  return t ? { t: t[0], u: t[1] } : null;
+}
+function tramosDelDia(d) {
+  const cfg = RUTA_DIA[d];
+  if (!cfg) return [];
+  const claves = [cfg.origen, ...(cfg.paradas || []), cfg.destino];
+  const out = [];
+  for (let i = 0; i < claves.length - 1; i++) {
+    const c1 = ancla(claves[i]), c2 = ancla(claves[i + 1]);
+    if (!c1 || !c2) continue;
+    const km = haversine(c1, c2) / 1000;
+    const modo = km < 1.6 ? 'walking' : (cfg.modo || 'transit');
+    const min = modo === 'walking' ? Math.max(3, Math.round((km / 4.6) * 60)) : Math.round((km / 22) * 60) + 8;
+    out.push({
+      de: ANCLA_NOMBRE[claves[i]] || claves[i],
+      a: ANCLA_NOMBRE[claves[i + 1]] || claves[i + 1],
+      km, modo, min,
+      maps: `https://www.google.com/maps/dir/?api=1&origin=${c1.join(',')}&destination=${c2.join(',')}&travelmode=${modo}&hl=es`,
+      ticket: ticketDeTramo(claves[i], claves[i + 1]),
+    });
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- HOY
 const DIA_DE = (() => {
   const hoy = new Date();
@@ -370,6 +408,15 @@ function pintarHoy() {
       <div><b>MOVERSE</b><p>${esc(r.tr)}</p></div>
       <div><b>COMER</b><p>${esc(r.food)}</p></div>
       <div><b>DORMIR</b><p>${esc(base.n)}</p></div>
+    </div>
+    <div class="tramos">
+      <b class="tt">TRAMOS DEL DÍA</b>
+      ${tramosDelDia(d).map((t) => `<div class="tramo">
+        <span class="ic">${t.modo === 'walking' ? '🚶' : '🚇'}</span>
+        <span class="tx"><b>${esc(t.de)} → ${esc(t.a)}</b><small>${t.km < 1 ? Math.round(t.km * 1000) + ' m' : t.km.toFixed(1) + ' km'} · ~${t.min} min ${t.modo === 'walking' ? 'andando' : 'en tren/metro'}</small></span>
+        <a class="btn ghost mini" href="${esc(t.maps)}" target="_blank" rel="noopener">Abrir</a>
+        ${t.ticket ? `<a class="btn ghost mini" href="${esc(t.ticket.u)}" target="_blank" rel="noopener">🎫 ${esc(t.ticket.t)}</a>` : ''}
+      </div>`).join('')}
     </div>
     <div class="hoyBtns">
       ${url ? `<a class="btn prim" href="${esc(url)}" target="_blank" rel="noopener">🧭 Ruta del día en Google Maps</a>` : ''}
@@ -509,7 +556,8 @@ function dibujarDia(d, mover = true) {
   if (!pts.length) return;
   const cfg = RUTA_DIA[d] || {};
   const col = cfg.modo === 'walking' ? '#3ddc84' : '#ff3b5c';
-  L.polyline(pts, { color: col, weight: 4, opacity: 0.9, dashArray: '10 8', lineCap: 'round' }).addTo(capaRuta);
+  L.polyline(pts, { color: '#ffffff', weight: 9, opacity: 0.85, lineCap: 'round', lineJoin: 'round' }).addTo(capaRuta);
+  L.polyline(pts, { color: col, weight: 5, opacity: 0.95, lineCap: 'round', lineJoin: 'round' }).addTo(capaRuta);
   pts.forEach((x, i) => {
     L.marker(x, { icon: iconoMapa(col, '•', i + 1), title: `Parada ${i + 1} del día ${d}` }).addTo(capaRuta)
       .bindPopup(`<b>Día ${d} · parada ${i + 1}</b><br>${esc(ROUTE[d - 1].fecha)}<br><a href="${mapsDir(x, pts[0], cfg.modo || 'transit')}" target="_blank" rel="noopener">Ruta desde la salida</a>`);
@@ -626,6 +674,7 @@ function montarReveals() {
   const io = new IntersectionObserver((ents) => {
     ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
+  $$('.head').forEach((el) => { el.classList.add('aparece'); });
   $$('.aparece').forEach((el) => io.observe(el));
   // red de seguridad: nada se queda invisible si el observer no dispara
   setTimeout(() => $$('.aparece:not(.in)').forEach((el) => el.classList.add('in')), 2500);

@@ -220,3 +220,41 @@ export const AVISOS = [
   "d": "El aparcamiento de coches tuneados de Futo solo tiene sentido con coche de alquiler o tour; en taxi la vuelta es carísima y la policía desaloja a menudo."
  }
 ];
+
+// Nombre legible de cada ancla (para los tramos del día)
+export const ANCLA_NOMBRE = {
+ "kix": "Aeropuerto KIX",
+ "namba": "Namba",
+ "shinosaka": "Shin-Osaka",
+ "tokyoSt": "Tokyo Station",
+ "narita": "Narita T1",
+ "usj": "Universal Studios",
+ "kaiyukan": "Kaiyukan",
+ "kuromon": "Kuromon Ichiba",
+ "umedaSky": "Umeda Sky",
+ "hozenji": "Hozenji Yokocho",
+ "karaokeKan": "Karaoke Kan",
+ "dotonbori": "Dotonbori",
+ "castillo": "Castillo de Osaka",
+ "shinsekai": "Shinsekai",
+ "midosuji": "Midosuji",
+ "fushimi": "Fushimi Inari",
+ "gion": "Gion",
+ "arashiyama": "Arashiyama",
+ "kinkakuji": "Kinkakuji",
+ "nara": "Nara Park",
+ "shibuya": "Shibuya",
+ "shibuyaSky": "Shibuya Sky",
+ "shinjuku": "Shinjuku",
+ "akihabara": "Akihabara",
+ "asakusa": "Senso-ji",
+ "teamlab": "teamLab Borderless",
+ "odaiba": "Odaiba",
+ "shimokita": "Shimokitazawa",
+ "harajuku": "Harajuku",
+ "tsukiji": "Tsukiji",
+ "ginza": "Ginza",
+ "donki": "Don Quijote",
+ "base": "Casa Osaka",
+ "baseTokio": "Casa Tokio"
+};
