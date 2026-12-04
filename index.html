@@ -27,7 +27,7 @@
 :root{
   --bg:#0b0e14; --bg2:#0f131c; --panel:rgba(255,255,255,.035);
   --ink:#f4efe3; --muted:rgba(244,239,227,.66); --line:rgba(244,239,227,.14);
-  --red:#ff3b5c; --yellow:#f5c518; --cyan:#00c2ff; --green:#3ddc84; --violet:#a13dff;
+  --red:#ff3b5c; --red-btn:#c4183a; --yellow:#f5c518; --cyan:#00c2ff; --green:#3ddc84; --violet:#a13dff;
   --accent:var(--red);
   --wrap:min(96vw,3080px);
   --f-display:"Shippori Mincho",serif;
@@ -40,7 +40,7 @@ html[data-tema="dia"]{
   --bg:#f4efe6; --bg2:#eae3d6; --panel:rgba(11,14,20,.045);
   --ink:#14171f; --muted:rgba(20,23,31,.74); --line:rgba(20,23,31,.18);
   /* acentos legibles sobre crema: #f5c518 daba 1,42:1 y #ff3b5c 3,04:1 */
-  --yellow:#8a6200; --red:#c4183a;
+  --yellow:#8a6200; --red:#c4183a; --cyan:#00627f; --red-btn:#b3122f;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -157,8 +157,8 @@ html[data-tema="dia"] #hero::before{
   transition:background .2s,color .2s,border-color .2s,transform .2s
 }
 .btn:hover{transform:translateY(-1px)}
-.btn.prim{background:var(--red);border-color:var(--red);color:#fff}
-.btn.prim:hover{background:#ff5570;border-color:#ff5570}
+.btn.prim{background:var(--red-btn);border-color:var(--red-btn);color:#fff}
+.btn.prim:hover{background:#a9142f;border-color:#a9142f}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
 .stats{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
