@@ -236,6 +236,13 @@ async function iniciar() {
     renderer.setSize(innerWidth, innerHeight, false);
   });
 
+  // parallax suave con el ratón (solo añade un offset; la curva sigue siendo el único escritor)
+  let mx = 0, my = 0, px = 0, py = 0;
+  addEventListener('pointermove', (e) => {
+    mx = e.clientX / innerWidth - 0.5;
+    my = e.clientY / innerHeight - 0.5;
+  }, { passive: true });
+
   let t0 = performance.now(), acum = 0;
   function frame(ahora) {
     requestAnimationFrame(frame);
@@ -251,6 +258,10 @@ async function iniciar() {
     actual += (objetivo - actual) * Math.min(1, dt * 3.0);
     const t = Math.min(1, actual / 0.20);
     curva.getPointAt(t, cam.position);
+    px += (mx - px) * Math.min(1, dt * 2.2);
+    py += (my - py) * Math.min(1, dt * 2.2);
+    cam.position.x += px * 0.6;
+    cam.position.y -= py * 0.32;
     cam.lookAt(centro);
 
     const arr = geoP.attributes.position.array;
