@@ -517,7 +517,7 @@ function catalogo() {
     out.push({ n: t.n, d: `${t.zona || t.ciudad} · ${t.que || ''}`, c: t.c, cat: (tipos.includes('friki') || tipos.includes('cartas')) ? 'friki' : 'tienda' });
   });
   STREAMERS.forEach((x) => { if (x.c) out.push({ n: x.n, d: x.que || '', c: x.c, cat: 'spot' }); });
-  DISCOS.forEach((d) => out.push({ n: d.n, d: `${d.zona} · ${d.musica}`, c: d.c, cat: 'fiesta' }));
+  DISCOS.forEach((d) => out.push({ n: d.n, d: `${d.zona} · ${d.musica}${d.fuerte ? ' · fuerte: ' + d.fuerte : ''}`, c: d.c, cat: 'fiesta' }));
   const vistos = new Set();
   return out.filter((x) => {
     if (!x.c) return false;
@@ -767,8 +767,9 @@ function pintarDiscos() {
         <p>${esc(d.nota)}</p>
         <div class="meta">
           <span class="tag p">${esc(d.precio)}</span>
+          ${d.fuerte ? `<span class="tag libre">📅 fuerte: ${esc(d.fuerte)}</span>` : ''}
           ${d.aycd ? '<span class="tag libre">🍺 barra libre</span>' : '<span class="tag">sin barra libre</span>'}
-          <span class="tag">🕐 ${esc(d.hor)}</span>
+          <span class="tag">🕐 ${esc(d.fuerteHor || d.hor)}</span>
           <span class="tag">${dist < 1000 ? dist + ' m' : (dist / 1000).toFixed(1).replace('.', ',') + ' km'} de casa</span>
           ${d.web ? `<a class="tag" style="text-decoration:none;color:var(--cyan)" href="${esc(d.web)}" target="_blank" rel="noopener">Entradas</a>` : ''}
           ${botonMaps(mapsDir(d.c, base.c, dist < 1200 ? 'walking' : 'transit'), 'Cómo llegar')}

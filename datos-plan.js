@@ -792,7 +792,9 @@ export const DISCOS = [
    35.695,
    139.701
   ],
-  "nota": "El más fácil para extranjeros: entrada + todo lo que bebas por ~12 €. A 12 min andando de la casa de Tokio."
+  "nota": "Sábado es su día grande. Abre todos los días, pero el finde es cuando petardean. El más fácil para extranjeros: entrada + todo lo que bebas por ~12 €. A 12 min andando de la casa de Tokio.",
+  "fuerte": "Sábado",
+  "fuerteHor": "Sáb · 21:00-05:00 (pico 23:00-01:00)"
  },
  {
   "n": "YONAGUNI FIESTA (ZEROTOKYO)",
@@ -808,7 +810,9 @@ export const DISCOS = [
    35.6955,
    139.7005
   ],
-  "nota": "LA fiesta latina de Tokio, dentro de ZEROTOKYO. Mírala porque solo pinchan según fecha: si coincide con vuestros días, es la número 1."
+  "nota": "Solo pinchan según fecha: comprobar el calendario del evento antes de ir. LA fiesta latina de Tokio, dentro de ZEROTOKYO. Mírala porque solo pinchan según fecha: si coincide con vuestros días, es la número 1.",
+  "fuerte": "Sábado",
+  "fuerteHor": "Sáb (según cartel)"
  },
  {
   "n": "ZEROTOKYO",
@@ -824,7 +828,9 @@ export const DISCOS = [
    35.6953,
    139.7003
   ],
-  "nota": "El club más grande y espectacular, pero SIN barra libre y es cashless. Tatuajes visibles pueden vetar."
+  "nota": "Sábado NEON STARS. Ojo: domingo 27 THE TEAM (hip-hop) es la mejor del viaje. El club más grande y espectacular, pero SIN barra libre y es cashless. Tatuajes visibles pueden vetar.",
+  "fuerte": "Sábado",
+  "fuerteHor": "Sáb · 23:00-04:30"
  },
  {
   "n": "ATOM TOKYO",
@@ -840,7 +846,9 @@ export const DISCOS = [
    35.662,
    139.698
   ],
-  "nota": "Clásico de Shibuya, 3 plantas. Suele haber cupón de entrada barata."
+  "nota": "Grande (2.700 personas, 5 plantas). Sábado es la noche fuerte; entre semana flojo. Clásico de Shibuya, 3 plantas. Suele haber cupón de entrada barata.",
+  "fuerte": "Sábado",
+  "fuerteHor": "Sáb · 22:00-04:30"
  },
  {
   "n": "BAIA SHIBUYA",
@@ -856,7 +864,9 @@ export const DISCOS = [
    35.659,
    139.697
   ],
-  "nota": "4 plantas y fiestas temáticas; ambiente joven."
+  "nota": "Sábado es la noche fuerte. 4 plantas y fiestas temáticas; ambiente joven.",
+  "fuerte": "Sábado",
+  "fuerteHor": "Sáb"
  },
  {
   "n": "HARLEM SHINJUKU",
@@ -872,7 +882,9 @@ export const DISCOS = [
    35.694,
    139.703
   ],
-  "nota": "Referencia de hip-hop en Tokio; buen plan si WARP está hasta arriba."
+  "nota": "Sábado MONSTER hip-hop/R&B. Jueves ECLECTIQUE. Entrada 1.000¥ si entras antes de las 24:00. Referencia de hip-hop en Tokio; buen plan si WARP está hasta arriba.",
+  "fuerte": "Sábado",
+  "fuerteHor": "Sáb MONSTER · 22:00-05:00"
  },
  {
   "n": "1 OAK TOKYO",
@@ -888,7 +900,9 @@ export const DISCOS = [
    35.656,
    139.738
   ],
-  "nota": "Caro y con mesa mínima. Solo si queréis noche 'fancy'."
+  "nota": "Solo abre finde: viernes y sábado. Caro y con mesa mínima. Solo si queréis noche 'fancy'.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "Vie-Sáb"
  },
  {
   "n": "CHEVAL OSAKA (Crazy Land)",
@@ -904,7 +918,9 @@ export const DISCOS = [
    34.6745,
    135.501
   ],
-  "nota": "Barra libre por 1.000-2.000¥, muchísimos extranjeros, a 1 min del metro. El mejor relación precio/fiesta de Osaka."
+  "nota": "Finde es su noche. Extranjeros: 1.000¥ todo incluido antes de las 23:00. Hombres 22+. Barra libre por 1.000-2.000¥, muchísimos extranjeros, a 1 min del metro. El mejor relación precio/fiesta de Osaka.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "Vie-Sáb · 21:00-04:00"
  },
  {
   "n": "PURE OSAKA",
@@ -920,7 +936,9 @@ export const DISCOS = [
    34.6725,
    135.5015
   ],
-  "nota": "Entrada + barra libre por 3.000¥. Hip-hop puro; a veces está hasta arriba y a veces muerto."
+  "nota": "Sábado BLAST (hip-hop), barra libre en finde. Entrada + barra libre por 3.000¥. Hip-hop puro; a veces está hasta arriba y a veces muerto.",
+  "fuerte": "Sábado",
+  "fuerteHor": "Sáb BLAST · 22:00-05:00"
  },
  {
   "n": "VOYAGER STAND OSAKA",
@@ -936,7 +954,9 @@ export const DISCOS = [
    34.6685,
    135.5015
   ],
-  "nota": "Fiestas de intercambio con extranjeros; barra libre barata si pillas el ticket online."
+  "nota": "Noche fuerte el finde. Fiestas de intercambio con extranjeros; barra libre barata si pillas el ticket online.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "Vie-Sáb"
  },
  {
   "n": "OWL OSAKA",
@@ -952,7 +972,9 @@ export const DISCOS = [
    34.7,
    135.496
   ],
-  "nota": "El más grande de Osaka, pero sin barra libre. Principales DJs."
+  "nota": "Sábado es su noche. Ojo: 21+ estricto. El más grande de Osaka, pero sin barra libre. Principales DJs.",
+  "fuerte": "Sábado",
+  "fuerteHor": "Sáb · 20:00-05:00"
  },
  {
   "n": "KITSUNE KYOTO",
@@ -968,7 +990,9 @@ export const DISCOS = [
    35.005,
    135.771
   ],
-  "nota": "Lo más barato y comercial de Kioto; 2 bebidas incluidas."
+  "nota": "Kioto: finde es cuando hay gente. Entre semana, muerto. Lo más barato y comercial de Kioto; 2 bebidas incluidas.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "Vie-Sáb"
  },
  {
   "n": "WORLD KYOTO",
@@ -984,7 +1008,9 @@ export const DISCOS = [
    35.0035,
    135.769
   ],
-  "nota": "El clásico de Kioto, 1 min de Hankyu Kawaramachi."
+  "nota": "Kioto: finde. Entre semana, muerto. El clásico de Kioto, 1 min de Hankyu Kawaramachi.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "Vie-Sáb"
  },
  {
   "n": "CLUB METRO",
@@ -1000,6 +1026,8 @@ export const DISCOS = [
    35.013,
    135.772
   ],
-  "nota": "Histórico (1990), pero underground: aquí no suenan Anuel ni Bizarrap."
+  "nota": "Underground: solo finde tiene ambiente. Histórico (1990), pero underground: aquí no suenan Anuel ni Bizarrap.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "Vie-Sáb"
  }
-];
+];;
