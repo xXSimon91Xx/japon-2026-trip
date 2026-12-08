@@ -317,7 +317,7 @@ export const ESPECIALES = {
  },
  "19": {
   "titulo": "Cumple de Adrià y Erik (lunes 28)",
-  "sub": "Plan completo para 6: mirador gratis, tarta, cena y karaoke. ~8.300¥/pax (versión ajustada ~5.100¥).",
+  "sub": "Plan para 6: mirador gratis, tarta, cena y karaoke. El karaoke YA está comprado por Erik. Falta la tarta (antes del 23) y la cena.",
   "opciones": [
    {
     "n": "Tarta: Shinjuku Takano",
@@ -345,12 +345,13 @@ export const ESPECIALES = {
     "n": "Karaoke: Big Echo Shibuya",
     "p": "3.580¥ + 1 bebida",
     "r": "Recomendable en diciembre",
-    "w": "24 h, dejan entrar la tarta. Aquí se soplan las velas.",
+    "w": "24 h, dejan entrar la tarta. COMPRADO por Erik: aquí se soplan las velas.",
     "u": "https://big-echo.jp",
     "c": [
      35.6604,
      139.6993
-    ]
+    ],
+    "sel": true
    }
   ],
   "ojo": "La Blue Cave de Shibuya termina el 27 dic: el 28 ya no está. Las luces que siguen son Shinjuku Minamirumi (hasta las 24:00)."
@@ -738,7 +739,7 @@ export const PASOS = {
   },
   {
    "i": "🎤",
-   "t": "20:30 — karaoke Big Echo Shibuya (3.580¥ free time + 1 bebida). Dejan entrar la tarta."
+   "t": "20:30 — karaoke Big Echo Shibuya (ya comprado por Erik) (3.580¥ free time + 1 bebida). Dejan entrar la tarta."
   },
   {
    "i": "🌃",
