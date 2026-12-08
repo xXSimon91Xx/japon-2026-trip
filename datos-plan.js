@@ -774,3 +774,231 @@ export const PASOS = {
   }
  ]
 };
+
+// Discotecas con barra libre para extranjeros (verificado dic-2026; confirmar precio en puerta)
+export const DISCOS = [
+ {
+  "n": "WARP SHINJUKU",
+  "ciudad": "Tokio",
+  "zona": "Kabukicho (Shinjuku)",
+  "rating": 9,
+  "musica": "Hip-hop + EDM + shows cada hora",
+  "precio": "2.000¥ con barra libre (online) · puerta 2.000¥ antes de 24:00 / 4.000¥ después",
+  "aycd": true,
+  "hor": "21:00-5:00",
+  "web": "https://www.getyourguide.com/tokyo-l193/tokyo-shinjuku-warp-nightclub-ticket-vip-for-foreign-t974606",
+  "c": [
+   35.695,
+   139.701
+  ],
+  "nota": "El más fácil para extranjeros: entrada + todo lo que bebas por ~12 €. A 12 min andando de la casa de Tokio."
+ },
+ {
+  "n": "YONAGUNI FIESTA (ZEROTOKYO)",
+  "ciudad": "Tokio",
+  "zona": "Kabukicho (Shinjuku)",
+  "rating": 10,
+  "musica": "Reggaetón, dembow, bachata y latino (Anuel/Bad Bunny vibes)",
+  "precio": "Según evento · 2.500-3.500¥",
+  "aycd": false,
+  "hor": "23:00-4:30",
+  "web": "https://ra.co/events/2367698",
+  "c": [
+   35.6955,
+   139.7005
+  ],
+  "nota": "LA fiesta latina de Tokio, dentro de ZEROTOKYO. Mírala porque solo pinchan según fecha: si coincide con vuestros días, es la número 1."
+ },
+ {
+  "n": "ZEROTOKYO",
+  "ciudad": "Tokio",
+  "zona": "Kabukicho (Shinjuku)",
+  "rating": 9,
+  "musica": "Techno/house/hard · 5 salas, 1.500 personas",
+  "precio": "Puerta 3.500¥ · Fastpass 3.000¥ · U-23 2.800¥",
+  "aycd": false,
+  "hor": "23:00-4:30",
+  "web": "https://zerotokyo.jp/en/",
+  "c": [
+   35.6953,
+   139.7003
+  ],
+  "nota": "El club más grande y espectacular, pero SIN barra libre y es cashless. Tatuajes visibles pueden vetar."
+ },
+ {
+  "n": "ATOM TOKYO",
+  "ciudad": "Tokio",
+  "zona": "Shibuya",
+  "rating": 8,
+  "musica": "EDM + hip-hop comercial",
+  "precio": "1.000-2.000¥ con descuento online",
+  "aycd": false,
+  "hor": "22:00-4:30",
+  "web": "https://www.atom-tokyo.com/",
+  "c": [
+   35.662,
+   139.698
+  ],
+  "nota": "Clásico de Shibuya, 3 plantas. Suele haber cupón de entrada barata."
+ },
+ {
+  "n": "BAIA SHIBUYA",
+  "ciudad": "Tokio",
+  "zona": "Shibuya",
+  "rating": 7,
+  "musica": "Comercial + fiestas temáticas",
+  "precio": "2.000-3.000¥",
+  "aycd": false,
+  "hor": "22:00-4:00",
+  "web": "https://baia-shibuya.com/",
+  "c": [
+   35.659,
+   139.697
+  ],
+  "nota": "4 plantas y fiestas temáticas; ambiente joven."
+ },
+ {
+  "n": "HARLEM SHINJUKU",
+  "ciudad": "Tokio",
+  "zona": "Shinjuku",
+  "rating": 7,
+  "musica": "Hip-hop y R&B",
+  "precio": "2.000-3.500¥ según evento",
+  "aycd": false,
+  "hor": "22:00-4:00",
+  "web": "https://harlem-tokyo.com/",
+  "c": [
+   35.694,
+   139.703
+  ],
+  "nota": "Referencia de hip-hop en Tokio; buen plan si WARP está hasta arriba."
+ },
+ {
+  "n": "1 OAK TOKYO",
+  "ciudad": "Tokio",
+  "zona": "Azabu-Juban",
+  "rating": 6,
+  "musica": "Hip-hop/R&B + reggaetón los sábados",
+  "precio": "~4.000¥ + botella",
+  "aycd": false,
+  "hor": "22:00-4:00",
+  "web": "https://1oak-tokyo.com/",
+  "c": [
+   35.656,
+   139.738
+  ],
+  "nota": "Caro y con mesa mínima. Solo si queréis noche 'fancy'."
+ },
+ {
+  "n": "CHEVAL OSAKA (Crazy Land)",
+  "ciudad": "Osaka",
+  "zona": "Shinsaibashi",
+  "rating": 9,
+  "musica": "EDM mainstream y Top 40",
+  "precio": "1.000¥ con barra libre hasta 22:59 · 2.000¥ después",
+  "aycd": true,
+  "hor": "20:00-5:00",
+  "web": "https://www.touristtube.com/osaka-cheval-all-you-can-drink-ticket-vipfor-foreign",
+  "c": [
+   34.6745,
+   135.501
+  ],
+  "nota": "Barra libre por 1.000-2.000¥, muchísimos extranjeros, a 1 min del metro. El mejor relación precio/fiesta de Osaka."
+ },
+ {
+  "n": "PURE OSAKA",
+  "ciudad": "Osaka",
+  "zona": "Shinsaibashi",
+  "rating": 8,
+  "musica": "Hip-hop",
+  "precio": "3.000¥ con barra libre incluida",
+  "aycd": true,
+  "hor": "22:00-5:00",
+  "web": "https://pure-osaka.com/",
+  "c": [
+   34.6725,
+   135.5015
+  ],
+  "nota": "Entrada + barra libre por 3.000¥. Hip-hop puro; a veces está hasta arriba y a veces muerto."
+ },
+ {
+  "n": "VOYAGER STAND OSAKA",
+  "ciudad": "Osaka",
+  "zona": "Dotonbori",
+  "rating": 7,
+  "musica": "Comercial + internacional",
+  "precio": "~1.100-2.000¥ con barra libre con ticket (normal 3.300¥)",
+  "aycd": true,
+  "hor": "21:30-2:00",
+  "web": "https://www.meetup.com/ja-jp/welcomejapan/events/lpcrxtyjcjbdc",
+  "c": [
+   34.6685,
+   135.5015
+  ],
+  "nota": "Fiestas de intercambio con extranjeros; barra libre barata si pillas el ticket online."
+ },
+ {
+  "n": "OWL OSAKA",
+  "ciudad": "Osaka",
+  "zona": "Umeda",
+  "rating": 7,
+  "musica": "EDM, house y hip-hop",
+  "precio": "2.000-3.500¥ (sin barra libre)",
+  "aycd": false,
+  "hor": "22:00-4:00",
+  "web": "https://owl-osaka.com/",
+  "c": [
+   34.7,
+   135.496
+  ],
+  "nota": "El más grande de Osaka, pero sin barra libre. Principales DJs."
+ },
+ {
+  "n": "KITSUNE KYOTO",
+  "ciudad": "Kioto",
+  "zona": "Kiyamachi",
+  "rating": 8,
+  "musica": "Comercial/EDM",
+  "precio": "Entrada + 2 bebidas: 1.000¥ entre semana · 1.500¥ fin de semana",
+  "aycd": true,
+  "hor": "22:00-5:00",
+  "web": "https://www.getyourguide.com/kyoto-l96826/kyoto-kitsune-nightclub-admission-ticket-with-2-drinks-t974724",
+  "c": [
+   35.005,
+   135.771
+  ],
+  "nota": "Lo más barato y comercial de Kioto; 2 bebidas incluidas."
+ },
+ {
+  "n": "WORLD KYOTO",
+  "ciudad": "Kioto",
+  "zona": "Kawaramachi",
+  "rating": 7,
+  "musica": "House/techno + comercial por plantas",
+  "precio": "1.000-1.500¥ con 1 bebida (hombres)",
+  "aycd": false,
+  "hor": "22:00-5:00",
+  "web": "https://www.world-kyoto.com/",
+  "c": [
+   35.0035,
+   135.769
+  ],
+  "nota": "El clásico de Kioto, 1 min de Hankyu Kawaramachi."
+ },
+ {
+  "n": "CLUB METRO",
+  "ciudad": "Kioto",
+  "zona": "Kawabata",
+  "rating": 5,
+  "musica": "Techno/underground (no comercial)",
+  "precio": "2.100-2.600¥ con 1 bebida",
+  "aycd": false,
+  "hor": "22:00-5:00",
+  "web": "https://www.metro-kyoto.jp/",
+  "c": [
+   35.013,
+   135.772
+  ],
+  "nota": "Histórico (1990), pero underground: aquí no suenan Anuel ni Bizarrap."
+ }
+];

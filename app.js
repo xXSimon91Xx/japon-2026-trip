@@ -3,7 +3,7 @@ import {
   ROUTE, BASES, MAPS_DATA, POIS, POI_ORDER, COMIDA_DATA, FIESTA_DATA,
   VIDEOS, TIPS, CHECK_DATA, BUDGET, BUDGET_EXTRA, CREDITOS,
 } from './datos.js';
-import { RUTA_DIA, ANCLAS, ANCLA_NOMBRE, TIENDAS, DIRECTOS, STREAMERS, ZONA_IMG, CREDITOS_ZONAS, AVISOS, PASOS, ESPECIALES } from './datos-plan.js';
+import { RUTA_DIA, ANCLAS, ANCLA_NOMBRE, TIENDAS, DIRECTOS, STREAMERS, ZONA_IMG, CREDITOS_ZONAS, AVISOS, PASOS, ESPECIALES, DISCOS } from './datos-plan.js';
 
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -517,6 +517,7 @@ function catalogo() {
     out.push({ n: t.n, d: `${t.zona || t.ciudad} · ${t.que || ''}`, c: t.c, cat: (tipos.includes('friki') || tipos.includes('cartas')) ? 'friki' : 'tienda' });
   });
   STREAMERS.forEach((x) => { if (x.c) out.push({ n: x.n, d: x.que || '', c: x.c, cat: 'spot' }); });
+  DISCOS.forEach((d) => out.push({ n: d.n, d: `${d.zona} · ${d.musica}`, c: d.c, cat: 'fiesta' }));
   const vistos = new Set();
   return out.filter((x) => {
     if (!x.c) return false;
@@ -736,6 +737,47 @@ function pintarTiendas() {
   }).join('');
 }
 
+// ---------------------------------------------------------------- DISCOTECAS
+let filtroDisco = 'todo';
+function pintarDiscos() {
+  const cont = $('#discoLista'), chips = $('#discoFiltros');
+  if (!cont) return;
+  const ciudades = [...new Set(DISCOS.map((d) => d.ciudad))];
+  if (chips) {
+    chips.innerHTML = `<button data-c="todo" class="${filtroDisco === 'todo' ? 'on' : ''}">Todas<span class="n">${DISCOS.length}</span></button>` +
+      ciudades.map((c) => `<button data-c="${esc(c)}" class="${filtroDisco === c ? 'on' : ''}">${esc(c)}<span class="n">${DISCOS.filter((d) => d.ciudad === c).length}</span></button>`).join('');
+    chips.onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      filtroDisco = b.dataset.c;
+      pintarDiscos();
+    };
+  }
+  const lista = DISCOS.filter((d) => filtroDisco === 'todo' || d.ciudad === filtroDisco)
+    .slice().sort((a, b) => b.rating - a.rating);
+  cont.innerHTML = `<div class="rejilla">${lista.map((d) => {
+    const base = baseCercana(...d.c);
+    const dist = Math.round(haversine(d.c, base.c));
+    const estrellas = '★'.repeat(Math.round(d.rating / 2)).padEnd(5, '☆');
+    return `<article class="card disco" data-bk="${esc(d.n)}" data-bk-sub="${esc(d.ciudad + ' · ' + d.musica)}">
+      <div class="cuerpo">
+        <div class="to"><span class="tipo">${esc(d.ciudad)} · ${esc(d.zona)}</span>
+          <span class="rate" title="${d.rating}/10">${estrellas} <b>${d.rating}/10</b></span></div>
+        <h3>${esc(d.n)}</h3>
+        <p class="mus">🎵 ${esc(d.musica)}</p>
+        <p>${esc(d.nota)}</p>
+        <div class="meta">
+          <span class="tag p">${esc(d.precio)}</span>
+          ${d.aycd ? '<span class="tag libre">🍺 barra libre</span>' : '<span class="tag">sin barra libre</span>'}
+          <span class="tag">🕐 ${esc(d.hor)}</span>
+          <span class="tag">${dist < 1000 ? dist + ' m' : (dist / 1000).toFixed(1).replace('.', ',') + ' km'} de casa</span>
+          ${d.web ? `<a class="tag" style="text-decoration:none;color:var(--cyan)" href="${esc(d.web)}" target="_blank" rel="noopener">Entradas</a>` : ''}
+          ${botonMaps(mapsDir(d.c, base.c, dist < 1200 ? 'walking' : 'transit'), 'Cómo llegar')}
+        </div>
+      </div>
+    </article>`;
+  }).join('')}</div>`;
+}
+
 // ---------------------------------------------------------------- BUSCADOR
 function montarBusqueda() {
   const input = $('#buscar'), res = $('#buscarRes');
@@ -861,6 +903,7 @@ pintarLuces();
 pintarRuta();
 pintarMapa();
 pintarFichas(COMIDA_DATA, $('#comidaLista'), 'comida');
+pintarDiscos();
 pintarFichas(FIESTA_DATA, $('#fiestaLista'), 'fiesta');
 pintarTiendas();
 pintarVideos();
