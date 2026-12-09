@@ -501,8 +501,8 @@ function pintarLuces() {
 
 // ---------------------------------------------------------------- MAPA v31 (filtros + ruta del día)
 let mapa = null, capa = null, capaPuntos = null, capaRuta = null;
-const COLOR = { base: '#f5c518', spot: '#00c2ff', food: '#ff3b5c', fiesta: '#a13dff', tienda: '#3ddc84', friki: '#ff9f1c', light: '#f5c518', idea: '#8b95a7' };
-const ETIQUETA = { base: 'Casas', spot: 'Ruta', food: 'Comida', fiesta: 'Fiesta', tienda: 'Ropa', friki: 'Friki', light: 'Luces', idea: 'Ideas' };
+const COLOR = { base: '#f5c518', spot: '#00c2ff', food: '#ff3b5c', fiesta: '#a13dff', bar: '#ff8a3d', tienda: '#3ddc84', friki: '#ff9f1c', light: '#f5c518', idea: '#8b95a7' };
+const ETIQUETA = { base: 'Casas', spot: 'Ruta', food: 'Comida', fiesta: 'Discotecas', bar: 'Bares', tienda: 'Ropa', friki: 'Friki', light: 'Luces', idea: 'Ideas' };
 const IDEAS = /Nikko|Takayama|Hiroshima|Hakone|Okinawa|DisneySea|Ghibli/i;
 let filtroMapa = 'todo';
 
@@ -517,7 +517,7 @@ function catalogo() {
     out.push({ n: t.n, d: `${t.zona || t.ciudad} · ${t.que || ''}`, c: t.c, cat: (tipos.includes('friki') || tipos.includes('cartas')) ? 'friki' : 'tienda' });
   });
   STREAMERS.forEach((x) => { if (x.c) out.push({ n: x.n, d: x.que || '', c: x.c, cat: 'spot' }); });
-  DISCOS.forEach((d) => out.push({ n: d.n, d: `${d.zona} · ${d.musica}${d.fuerte ? ' · fuerte: ' + d.fuerte : ''}`, c: d.c, cat: 'fiesta' }));
+  DISCOS.forEach((d) => out.push({ n: d.n, d: `${d.zona} · ${d.musica}${d.fuerte ? ' · fuerte: ' + d.fuerte : ''}`, c: d.c, cat: d.nicho ? 'bar' : 'fiesta' }));
   const vistos = new Set();
   return out.filter((x) => {
     if (!x.c) return false;
@@ -758,6 +758,12 @@ function pintarDiscos() {
     const base = baseCercana(...d.c);
     const dist = Math.round(haversine(d.c, base.c));
     const estrellas = '★'.repeat(Math.round(d.rating / 2)).padEnd(5, '☆');
+    const minAndando = Math.round(dist / 75);            // ~4,5 km/h
+    const minTaxi = Math.max(4, Math.round(dist / 400));   // ~24 km/h media urbana
+    const yenTaxi = 500 + Math.round(dist / 1000 * 410 / 100) * 100; // tarifa Tokio/Osaka aprox
+    const caminando = minAndando <= 30
+      ? `🚶 ${minAndando} min andando`
+      : `🚶 ${minAndando} min andando · 🚕 ${minTaxi} min (~¥${yenTaxi.toLocaleString('es-ES')})`;
     return `<article class="card disco" data-bk="${esc(d.n)}" data-bk-sub="${esc(d.ciudad + ' · ' + d.musica)}">
       <div class="cuerpo">
         <div class="to"><span class="tipo">${esc(d.ciudad)} · ${esc(d.zona)}</span>
@@ -768,11 +774,12 @@ function pintarDiscos() {
         <div class="meta">
           <span class="tag p">${esc(d.precio)}</span>
           ${d.fuerte ? `<span class="tag libre">📅 fuerte: ${esc(d.fuerte)}</span>` : ''}
-          ${d.aycd ? '<span class="tag libre">🍺 barra libre</span>' : '<span class="tag">sin barra libre</span>'}
+          ${d.nicho ? '<span class="tag">🎧 techno de nicho</span>' : ''}
           <span class="tag">🕐 ${esc(d.fuerteHor || d.hor)}</span>
-          <span class="tag">${dist < 1000 ? dist + ' m' : (dist / 1000).toFixed(1).replace('.', ',') + ' km'} de casa</span>
+          <span class="tag">${minAndando <= 30 ? '🚶 ' + minAndando + ' min andando' : '🚕 ' + minTaxi + ' min (~¥' + yenTaxi.toLocaleString('es-ES') + ')'}</span>
           ${d.web ? `<a class="tag" style="text-decoration:none;color:var(--cyan)" href="${esc(d.web)}" target="_blank" rel="noopener">Entradas</a>` : ''}
-          ${botonMaps(mapsDir(d.c, base.c, dist < 1200 ? 'walking' : 'transit'), 'Cómo llegar')}
+          ${botonMaps(mapsDir(d.c, base.c, dist < 1500 ? 'walking' : 'transit'), 'Cómo llegar')}
+          ${botonMaps(mapsDir(d.c, base.c, 'transit'), 'Taxi')}
         </div>
       </div>
     </article>`;

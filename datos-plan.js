@@ -779,255 +779,554 @@ export const PASOS = {
 // Discotecas con barra libre para extranjeros (verificado dic-2026; confirmar precio en puerta)
 export const DISCOS = [
  {
-  "n": "WARP SHINJUKU",
+  "n": "GIRAFFE Japan",
+  "ciudad": "Osaka",
+  "zona": "Dotonbori (Namba)",
+  "rating": 7,
+  "musica": "Open format: hip-hop, EDM, top 40",
+  "precio": "V-S ¥3,000 (22-23h, 3 drinks) / ¥3,500 (desde 23h, 1 drink) · L-J ¥2,000 (1-3 drinks según hora)",
+  "aycd": null,
+  "hor": "22:00-04:00",
+  "web": "https://giraffe-japan.com/",
+  "c": [
+   34.66869,
+   135.502533
+  ],
+  "nota": "Reabierto en abril 2025 en el edificio Nakaza Kuidaore; macroclub turístico en pleno Dotonbori, cierra a las 4:00 (no 7:00). A pie 15 min / taxi 10 min (~¥1200). 18+.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "22:00-04:00",
+  "nicho": false
+ },
+ {
+  "n": "GALA RESORT",
+  "ciudad": "Osaka",
+  "zona": "Soemoncho (Namba)",
+  "rating": 9,
+  "musica": "Varias plantas: hip-hop/global hits, EDM, K-pop, house/techno",
+  "precio": "V-S ¥3,500 (1 drink) · L-J ¥2,000 (1 drink)",
+  "aycd": null,
+  "hor": "22:00-05:00",
+  "web": "https://gala-resort.jp/",
+  "c": [
+   34.669418,
+   135.502121
+  ],
+  "nota": "El macroclub más grande de Namba; 4 plantas con géneros distintos, la opción más segura para un grupo que quiere volumen y gente. A pie 19 min / taxi 10 min (~¥1200). 18+.",
+  "fuerte": "Sábado",
+  "fuerteHor": "22:00-05:00",
+  "nicho": false
+ },
+ {
+  "n": "club JOULE",
+  "ciudad": "Osaka",
+  "zona": "Amerikamura (Nishi-Shinsaibashi)",
+  "rating": 7,
+  "musica": "All mix con acento EDM/techno; hip-hop y reggae en eventos",
+  "precio": "V-S ¥2,500-3,500 (1 drink, según evento) · L-J ¥2,000 (1 drink, ej. miércoles)",
+  "aycd": null,
+  "hor": "22:00-05:00 (solo días de evento; variable)",
+  "web": "https://club-joule.com/",
+  "c": [
+   34.671299,
+   135.498108
+  ],
+  "nota": "Tres plantas + única azotea de club en Osaka; programa mucho techno/EDM de cartel internacional, así que revisa el evento antes de ir. A pie 25 min / taxi 9 min (~¥1200). 20+.",
+  "fuerte": "Viernes y sábado (solo noches de evento)",
+  "fuerteHor": "22:00-05:00 (solo días de evento; variable)",
+  "nicho": false
+ },
+ {
+  "n": "BAMBI",
+  "ciudad": "Osaka",
+  "zona": "Higashi-Shinsaibashi",
+  "rating": 8,
+  "musica": "All mix / top 40 / EDM / K-pop (temática por día)",
+  "precio": "V-S ¥2,000 (22-23h) / ¥3,000 (desde 23h), 1 drink · L-J ¥2,000 (1 drink)",
+  "aycd": null,
+  "hor": "22:00-05:00 (domingo desde 20:00)",
+  "web": "https://club-bambi.com/",
+  "c": [
+   34.67429,
+   135.502686
+  ],
+  "nota": "Público muy joven (18-22) y el club más barato del grupo; se trasladó a PARK10 B1F, no al 1-17-27 antiguo. A pie 24 min / taxi 9 min (~¥1100). 18+.",
+  "fuerte": "Sábado",
+  "fuerteHor": "22:00-05:00 (domingo desde 20:00)",
+  "nicho": false
+ },
+ {
+  "n": "GHOST OSAKA",
+  "ciudad": "Osaka",
+  "zona": "Amerikamura (Nishi-Shinsaibashi)",
+  "rating": 7,
+  "musica": "Hip-hop, R&B, reggae, EDM, reggaetón (open format)",
+  "precio": "V-S ¥3,000 (1 drink, estimado) · L-J ¥2,000 (1 drink)",
+  "aycd": null,
+  "hor": "22:00-05:00 (miércoles-domingo; lun/mar solo víspera de festivo)",
+  "web": "https://www.ghostosaka.com/",
+  "c": [
+   34.671082,
+   135.497574
+  ],
+  "nota": "El mejor encaje musical del viaje (hip-hop/R&B/reggaetón) y reformado a fondo en 2026; abre solo de miércoles a domingo. A pie 25 min / taxi 9 min (~¥1200). 20+.",
+  "fuerte": "Sábado",
+  "fuerteHor": "22:00-05:00 (miércoles-domingo; lun/mar solo víspera de festivo)",
+  "nicho": false
+ },
+ {
+  "n": "PURE OSAKA",
+  "ciudad": "Osaka",
+  "zona": "Shinsaibashi",
+  "rating": 7,
+  "musica": "Hip-hop, latino, reggaetón, R&B",
+  "precio": "V-S s/confirmar · L-J s/confirmar",
+  "aycd": null,
+  "hor": "22:00-05:00 (todos los días)",
+  "web": "https://www.instagram.com/pure_osaka/",
+  "c": [
+   34.669491,
+   135.501999
+  ],
+  "nota": "No publica tarifas (solo teléfono/IG); por reseñas ronda ¥2.000-3.000 con consumición, pero confírmalo el mismo día. A pie 17 min / taxi 10 min (~¥1200). 18+.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "22:00-05:00 (todos los días)",
+  "nicho": false
+ },
+ {
+  "n": "CIRCUS OSAKA",
+  "ciudad": "Osaka",
+  "zona": "Amerikamura (Nishi-Shinsaibashi)",
+  "rating": 7,
+  "musica": "Techno, house, bass (underground)",
+  "precio": "V-S ¥2,500-3,000 + ¥800 (1 drink) · L-J Solo días de evento; ¥2.000-3.000 aprox.",
+  "aycd": null,
+  "hor": "23:00-05:00 (solo días de evento)",
+  "web": "https://circus-osaka.com/",
+  "c": [
+   34.6731,
+   135.49791
+  ],
+  "nota": "Sala pequeña de techno serio, no es vuestro rollo; solo tiene sentido si queréis una noche de nicho. A pie 27 min / taxi 9 min (~¥1300). 20+.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "23:00-05:00 (solo días de evento)",
+  "nicho": true
+ },
+ {
+  "n": "CRAZY LAND by CHEVAL",
+  "ciudad": "Osaka",
+  "zona": "Shinsaibashi",
+  "rating": 7,
+  "musica": "R&B, hip-hop, reggaetón, latino, EDM, house",
+  "precio": "V-S ¥1,500 (20-22:59) / ¥2,500 (desde 23h), 1 drink · L-J ¥1,000 (20-22:59) / ¥1,500 (desde 23h), 1-2 drinks",
+  "aycd": null,
+  "hor": "20:00-05:00 (martes-domingo; lunes cerrado)",
+  "web": "https://crazyland-by-cheval.com/",
+  "c": [
+   34.672703,
+   135.501999
+  ],
+  "nota": "Empieza a las 20:00, así que sirve para arrancar la noche; techo de 8 m, jacuzzi y ambiente adulto-lujo. A pie 22 min / taxi 9 min (~¥1100). 20+ (inferido).",
+  "fuerte": "Sábado",
+  "fuerteHor": "20:00-05:00 (martes-domingo; lunes cerrado)",
+  "nicho": false
+ },
+ {
+  "n": "OWL OSAKA",
+  "ciudad": "Osaka",
+  "zona": "Umeda",
+  "rating": 8,
+  "musica": "All mix: EDM, top 40, hip-hop",
+  "precio": "V-S ¥2,500 (20-23h) / ¥3,500 (desde 23h), 1 drink · L-J ¥1,500 (20-23h) / ¥2,500 (desde 23h), 1 drink",
+  "aycd": null,
+  "hor": "21:00-05:00",
+  "web": "https://owl-osaka.net/",
+  "c": [
+   34.703781,
+   135.500946
+  ],
+  "nota": "El macroclub de Umeda, público algo mayor (25-35) y muy lleno también en vísperas; 18 min en taxi desde Kōzu. A pie 70 min / taxi 18 min (~¥2300). 20+.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "21:00-05:00",
+  "nicho": false
+ },
+ {
+  "n": "PICCADILLY PREMIUM",
+  "ciudad": "Osaka",
+  "zona": "Umeda",
+  "rating": 8,
+  "musica": "All mix: EDM, top 40, hip-hop (con dinner show temprano)",
+  "precio": "V-S Gratis hasta 24:00; ¥2,000 después (1 drink) · L-J Gratis (mié/jue/dom)",
+  "aycd": null,
+  "hor": "20:00-03:00 (mié/jue/dom) / 20:00-04:30 (vie/sáb); lun/mar cerrado",
+  "web": "https://clubpiccadilly.jp/",
+  "c": [
+   34.702,
+   135.502289
+  ],
+  "nota": "Entrada gratis casi siempre y cierre pronto entre semana (3:00); encaja para empezar en Umeda, no para aguantar hasta el final. A pie 67 min / taxi 18 min (~¥2300). 20+.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "20:00-03:00 (mié/jue/dom) / 20:00-04:30 (vie/sáb); lun/mar cerrado",
+  "nicho": false
+ },
+ {
+  "n": "CHEVAL OSAKA",
+  "ciudad": "Osaka",
+  "zona": "Shinsaibashi",
+  "rating": 9,
+  "musica": "EDM, top 40, house, all mix (2 plantas)",
+  "precio": "V-S ¥1,500 (21-23h) / ¥3,500 (desde 23h), 1 drink · L-J ¥500 (21-23h) / ¥2,000 (desde 23h), 1 drink",
+  "aycd": null,
+  "hor": "21:00-05:00",
+  "web": "https://japan-nightclub.com/en/kansai/cheval.html",
+  "c": [
+   34.672703,
+   135.501999
+  ],
+  "nota": "Ojo: exige 22 años a los hombres, así que con 21 no entráis; misma dirección que CRAZY LAND pero otra sala. A pie 22 min / taxi 9 min (~¥1100). Hombres 22+, mujeres 20+.",
+  "fuerte": "Sábado",
+  "fuerteHor": "21:00-05:00",
+  "nicho": false
+ },
+ {
+  "n": "THE PINK OSAKA",
+  "ciudad": "Osaka",
+  "zona": "Higashi-Shinsaibashi",
+  "rating": 7,
+  "musica": "Hip-hop / all mix",
+  "precio": "V-S ¥2,000-3,500 (1 drink) · L-J ¥1,000-2,000 (1 drink)",
+  "aycd": null,
+  "hor": "22:00-05:00 (vie/sáb desde 21:00)",
+  "web": "http://the-pink.club/",
+  "c": [
+   34.670696,
+   135.50235
+  ],
+  "nota": "Sala mediana con interior enteramente rosa, centrada en hip-hop; buena alternativa si BAMBI está hasta arriba. A pie 19 min / taxi 9 min (~¥1000). 18+ (inferido).",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "22:00-05:00 (vie/sáb desde 21:00)",
+  "nicho": false
+ },
+ {
+  "n": "G2",
+  "ciudad": "Osaka",
+  "zona": "Nagahoribashi / Shinsaibashi",
+  "rating": 7,
+  "musica": "All mix: EDM, hip-hop, top 40",
+  "precio": "V-S s/confirmar · L-J s/confirmar",
+  "aycd": null,
+  "hor": "22:00-05:00 (inferido)",
+  "web": "https://japan-nightclub.com/en/kansai/g2.html",
+  "c": [
+   34.674801,
+   135.506561
+  ],
+  "nota": "Club de barrio a 10 m de la salida 3 de Nagahoribashi; no publica tarifas y es el menos seguro de la lista. A pie 20 min / taxi 8 min (~¥1000). 18+ (inferido).",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "22:00-05:00 (inferido)",
+  "nicho": false
+ },
+ {
+  "n": "WOMB",
+  "ciudad": "Tokio",
+  "zona": "Shibuya (Maruyamacho)",
+  "rating": 9,
+  "musica": "Techno, house, drum & bass",
+  "precio": "V-S ¥3,500-4,000 (según evento; ¥2,000 antes de 0:00 en algunos) · L-J ¥2,000-3,000 (según evento)",
+  "aycd": null,
+  "hor": "23:00-04:30",
+  "web": "https://www.womb.co.jp/",
+  "c": [
+   35.658318,
+   139.694901
+  ],
+  "nota": "Templo del techno de Shibuya (DJ Mag Top 100); sonido brutal pero no es vuestro género, id solo si queréis probar una noche de techno. A pie 58 min / taxi 14 min (~¥1900). 20+.",
+  "fuerte": "Sábado",
+  "fuerteHor": "23:00-04:30",
+  "nicho": true
+ },
+ {
+  "n": "CIRCUS TOKYO",
+  "ciudad": "Tokio",
+  "zona": "Shibuya (Shibuya 3-chome)",
+  "rating": 7,
+  "musica": "Techno, bass, drum & bass, garage",
+  "precio": "V-S ¥3,500-4,000 + ¥800 (1 drink) · L-J Solo días de evento; ¥2.000-3.000 aprox.",
+  "aycd": null,
+  "hor": "23:00-05:00 (solo días de evento)",
+  "web": "https://circus-tokyo.jp/",
+  "c": [
+   35.654041,
+   139.705399
+  ],
+  "nota": "Sala pequeña (200) y programación de nicho; el taxi son 19-20 min, justo en el límite del radio. A pie 69 min / taxi 19 min (~¥2500). 20+.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "23:00-05:00 (solo días de evento)",
+  "nicho": true
+ },
+ {
+  "n": "CLUB CAMELOT",
+  "ciudad": "Tokio",
+  "zona": "Shibuya (Jinnan)",
+  "rating": 8,
+  "musica": "EDM, house, hip-hop, R&B (3 plantas)",
+  "precio": "V-S ¥2,000 (18-23h) / ¥3,000 (23-4:30) · L-J ¥1,000 happy hour / ¥1,900 (1 drink) desde 24h",
+  "aycd": null,
+  "hor": "22:00-04:30 (sábados desde 18:00)",
+  "web": "https://www.clubcamelot.jp/",
+  "c": [
+   35.662636,
+   139.700302
+  ],
+  "nota": "Macroclub de 3 plantas y 300 tsubo, el más equilibrado de Shibuya para vuestro rollo; los sábados abre a las 18:00. A pie 53 min / taxi 16 min (~¥1900). 20+.",
+  "fuerte": "Sábado",
+  "fuerteHor": "22:00-04:30 (sábados desde 18:00)",
+  "nicho": false
+ },
+ {
+  "n": "HARLEM",
+  "ciudad": "Tokio",
+  "zona": "Shibuya (Maruyamacho)",
+  "rating": 8,
+  "musica": "Hip-hop, R&B",
+  "precio": "V-S ¥3,000 (1 drink, estimado) · L-J ¥1,000 antes de 24:00 (1 drink); ~¥2.000 después",
+  "aycd": null,
+  "hor": "22:00-05:00",
+  "web": "https://harlem.co.jp/",
+  "c": [
+   35.658386,
+   139.695435
+  ],
+  "nota": "El club de hip-hop histórico de Tokio (desde 1997), 800 personas y misma calle que WOMB/ATOM; encaja de lleno en vuestro gusto. A pie 57 min / taxi 14 min (~¥1900). 20+.",
+  "fuerte": "Jueves, viernes y sábado",
+  "fuerteHor": "22:00-05:00",
+  "nicho": false
+ },
+ {
+  "n": "TK NIGHTCLUB",
+  "ciudad": "Tokio",
+  "zona": "Shibuya (Udagawacho)",
+  "rating": 7,
+  "musica": "All mix; 2nd floor hip-hop/R&B/reggae/afro desde sep-2026",
+  "precio": "V-S ¥1,000 (22-1:00) / ¥3,500 (desde 1:00), 1-2 drinks · L-J ¥500 (22-1:00) / ¥1,000 (desde 1:00), 1-2 drinks",
+  "aycd": null,
+  "hor": "22:00-04:30",
+  "web": "https://tk-nightclub.com/",
+  "c": [
+   35.660992,
+   139.698441
+  ],
+  "nota": "El más barato de Shibuya si entráis antes de la 1:00; en 2026 abrió una segunda planta dedicada a hip-hop/R&B. A pie 54 min / taxi 15 min (~¥2000). 18+ (18-19 entrada gratis; no estudiantes de secundaria).",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "22:00-04:30",
+  "nicho": false
+ },
+ {
+  "n": "ATOM SHINJUKU",
   "ciudad": "Tokio",
   "zona": "Kabukicho (Shinjuku)",
   "rating": 9,
-  "musica": "Hip-hop + EDM + shows cada hora",
-  "precio": "2.000¥ con barra libre (online) · puerta 2.000¥ antes de 24:00 / 4.000¥ después",
-  "aycd": true,
-  "hor": "21:00-5:00",
-  "web": "https://www.getyourguide.com/tokyo-l193/tokyo-shinjuku-warp-nightclub-ticket-vip-for-foreign-t974606",
+  "musica": "All mix: EDM, pop, hip-hop (2 plantas)",
+  "precio": "V-S ¥1,900 (22-23:30) / ¥3,900 (desde 23:30), 1 drink · L-J ¥900 (22-23:30) / ¥1,900 (desde 23:30), 1 drink",
+  "aycd": null,
+  "hor": "22:00-04:30",
+  "web": "https://atomshinjuku.com/",
   "c": [
-   35.695,
-   139.701
+   35.692806,
+   139.705139
   ],
-  "nota": "Sábado es su día grande. Abre todos los días, pero el finde es cuando petardean. El más fácil para extranjeros: entrada + todo lo que bebas por ~12 €. A 12 min andando de la casa de Tokio.",
-  "fuerte": "Sábado",
-  "fuerteHor": "Sáb · 21:00-05:00 (pico 23:00-01:00)"
- },
- {
-  "n": "YONAGUNI FIESTA (ZEROTOKYO)",
-  "ciudad": "Tokio",
-  "zona": "Kabukicho (Shinjuku)",
-  "rating": 10,
-  "musica": "Reggaetón, dembow, bachata y latino (Anuel/Bad Bunny vibes)",
-  "precio": "Según evento · 2.500-3.500¥",
-  "aycd": false,
-  "hor": "23:00-4:30",
-  "web": "https://ra.co/events/2367698",
-  "c": [
-   35.6955,
-   139.7005
-  ],
-  "nota": "Solo pinchan según fecha: comprobar el calendario del evento antes de ir. LA fiesta latina de Tokio, dentro de ZEROTOKYO. Mírala porque solo pinchan según fecha: si coincide con vuestros días, es la número 1.",
-  "fuerte": "Sábado",
-  "fuerteHor": "Sáb (según cartel)"
+  "nota": "Enorme (2.700), a 28 min andando de casa y 7 en taxi; entrada barata si llegáis antes de las 23:30. A pie 28 min / taxi 7 min (~¥1200). 20+.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "22:00-04:30",
+  "nicho": false
  },
  {
   "n": "ZEROTOKYO",
   "ciudad": "Tokio",
   "zona": "Kabukicho (Shinjuku)",
   "rating": 9,
-  "musica": "Techno/house/hard · 5 salas, 1.500 personas",
-  "precio": "Puerta 3.500¥ · Fastpass 3.000¥ · U-23 2.800¥",
-  "aycd": false,
-  "hor": "23:00-4:30",
-  "web": "https://zerotokyo.jp/en/",
+  "musica": "Eventos: EDM, techno, trance, hip-hop japonés",
+  "precio": "V-S ¥4,000 en puerta (¥3,500 anticipada) · L-J Solo días de evento; ¥2.000-4.000",
+  "aycd": null,
+  "hor": "23:00-05:00 (solo eventos; consultar calendario)",
+  "web": "https://zerotokyo.jp/",
   "c": [
-   35.6953,
-   139.7003
+   35.695492,
+   139.700806
   ],
-  "nota": "Sábado NEON STARS. Ojo: domingo 27 THE TEAM (hip-hop) es la mejor del viaje. El club más grande y espectacular, pero SIN barra libre y es cashless. Tatuajes visibles pueden vetar.",
-  "fuerte": "Sábado",
-  "fuerteHor": "Sáb · 23:00-04:30"
+  "nota": "El macroclub más espectacular de Tokio (5 plantas, 1.500) pero funciona solo por eventos: si no hay fiesta, está cerrado. A pie 25 min / taxi 8 min (~¥1200). 20+.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "23:00-05:00 (solo eventos; consultar calendario)",
+  "nicho": false
  },
  {
-  "n": "ATOM TOKYO",
+  "n": "V2 TOKYO",
   "ciudad": "Tokio",
-  "zona": "Shibuya",
+  "zona": "Roppongi",
   "rating": 8,
-  "musica": "EDM + hip-hop comercial",
-  "precio": "1.000-2.000¥ con descuento online",
-  "aycd": false,
-  "hor": "22:00-4:30",
-  "web": "https://www.atom-tokyo.com/",
+  "musica": "EDM, open format, top 40",
+  "precio": "V-S ¥4,000 (2 drinks) · L-J ¥2,000 dom-mié (1 drink) / ¥3,000 jue (2 drinks)",
+  "aycd": null,
+  "hor": "21:00-05:00",
+  "web": "https://www.v2tokyo.com/",
   "c": [
-   35.662,
-   139.698
+   35.664055,
+   139.730591
   ],
-  "nota": "Grande (2.700 personas, 5 plantas). Sábado es la noche fuerte; entre semana flojo. Clásico de Shibuya, 3 plantas. Suele haber cupón de entrada barata.",
-  "fuerte": "Sábado",
-  "fuerteHor": "Sáb · 22:00-04:30"
+  "nota": "Macroclub de Roppongi con dress code serio; la ruta da 21-22 min en taxi, justo por encima del radio (en la práctica suele quedar en ~20). A pie 85 min / taxi 21 min (~¥3100). 20+.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "21:00-05:00",
+  "nicho": false
  },
  {
-  "n": "BAIA SHIBUYA",
+  "n": "SEL OCTAGON TOKYO",
   "ciudad": "Tokio",
-  "zona": "Shibuya",
-  "rating": 7,
-  "musica": "Comercial + fiestas temáticas",
-  "precio": "2.000-3.000¥",
-  "aycd": false,
-  "hor": "22:00-4:00",
-  "web": "https://baia-shibuya.com/",
+  "zona": "Roppongi",
+  "rating": 8,
+  "musica": "EDM, techno, big-room",
+  "precio": "V-S ¥3,000-4,000 (1 drink) · L-J Gratis-¥3,000 (según evento)",
+  "aycd": null,
+  "hor": "22:00-05:00 (club; bar desde 19:30)",
+  "web": "https://sel-octagon-tokyo.jp/",
   "c": [
-   35.659,
-   139.697
+   35.665016,
+   139.729675
   ],
-  "nota": "Sábado es la noche fuerte. 4 plantas y fiestas temáticas; ambiente joven.",
-  "fuerte": "Sábado",
-  "fuerteHor": "Sáb"
+  "nota": "El club más 'festival' de Roppongi (láseres, sonido grande); la ruta da 22 min en taxi, borderline pero factible. A pie 82 min / taxi 22 min (~¥3200). 20+.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "22:00-05:00 (club; bar desde 19:30)",
+  "nicho": false
  },
  {
-  "n": "HARLEM SHINJUKU",
+  "n": "WARP SHINJUKU",
   "ciudad": "Tokio",
-  "zona": "Shinjuku",
-  "rating": 7,
-  "musica": "Hip-hop y R&B",
-  "precio": "2.000-3.500¥ según evento",
-  "aycd": false,
-  "hor": "22:00-4:00",
-  "web": "https://harlem-tokyo.com/",
+  "zona": "Kabukicho (Shinjuku)",
+  "rating": 9,
+  "musica": "EDM, commercial, hip-hop (4 plantas)",
+  "precio": "V-S ¥2,000 (21-23h) / ¥4,000 (desde 23h), 1 drink · L-J ¥1,000 (hasta 24h) / ¥2,000 (desde 24h), 1 drink",
+  "aycd": null,
+  "hor": "21:00-04:30",
+  "web": "https://warp-shinjuku.jp/",
   "c": [
-   35.694,
-   139.703
+   35.694965,
+   139.701279
   ],
-  "nota": "Sábado MONSTER hip-hop/R&B. Jueves ECLECTIQUE. Entrada 1.000¥ si entras antes de las 24:00. Referencia de hip-hop en Tokio; buen plan si WARP está hasta arriba.",
-  "fuerte": "Sábado",
-  "fuerteHor": "Sáb MONSTER · 22:00-05:00"
+  "nota": "El macroclub más cercano a casa (25 min andando / 8 en taxi), 4 plantas y LED gigante; abre todos los días a las 21:00. A pie 25 min / taxi 8 min (~¥1100). 20+.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "21:00-04:30",
+  "nicho": false
+ },
+ {
+  "n": "T2 SHINJUKU",
+  "ciudad": "Tokio",
+  "zona": "Nishi-Shinjuku",
+  "rating": 9,
+  "musica": "EDM, hip-hop, commercial",
+  "precio": "V-S ¥2,000 (22-24h) / ¥2,500 (desde 24h), 1 drink · L-J ¥1,000 (22-24h) / ¥1,500 (desde 24h), 1 drink",
+  "aycd": null,
+  "hor": "22:00-05:00",
+  "web": "https://t2-shinjuku.com/",
+  "c": [
+   35.693836,
+   139.699387
+  ],
+  "nota": "El más práctico: 21 min andando o 6 en taxi, 1.000 personas y precios bajos; ideal para la primera noche sin pensar en transporte. A pie 21 min / taxi 6 min (~¥1000). 20+ (mujeres 18+).",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "22:00-05:00",
+  "nicho": false
  },
  {
   "n": "1 OAK TOKYO",
   "ciudad": "Tokio",
   "zona": "Azabu-Juban",
-  "rating": 6,
-  "musica": "Hip-hop/R&B + reggaetón los sábados",
-  "precio": "~4.000¥ + botella",
-  "aycd": false,
-  "hor": "22:00-4:00",
+  "rating": 7,
+  "musica": "Hip-hop, R&B, open format",
+  "precio": "V-S ¥3,000-4,000 (secondary) · L-J ¥2,000-3,000 (secondary)",
+  "aycd": null,
+  "hor": "22:00-05:00 (martes-domingo; lunes cerrado)",
   "web": "https://1oak-tokyo.com/",
   "c": [
-   35.656,
-   139.738
+   35.657043,
+   139.734848
   ],
-  "nota": "Solo abre finde: viernes y sábado. Caro y con mesa mínima. Solo si queréis noche 'fancy'.",
+  "nota": "Club de hip-hop con famosos y botella cara; 21 min en taxi, solo si os apetece un plan más 'premium'. A pie 93 min / taxi 21 min (~¥3000). 20+.",
   "fuerte": "Viernes y sábado",
-  "fuerteHor": "Vie-Sáb"
+  "fuerteHor": "22:00-05:00 (martes-domingo; lunes cerrado)",
+  "nicho": false
  },
  {
-  "n": "CHEVAL OSAKA (Crazy Land)",
-  "ciudad": "Osaka",
-  "zona": "Shinsaibashi",
-  "rating": 9,
-  "musica": "EDM mainstream y Top 40",
-  "precio": "1.000¥ con barra libre hasta 22:59 · 2.000¥ después",
-  "aycd": true,
-  "hor": "20:00-5:00",
-  "web": "https://www.touristtube.com/osaka-cheval-all-you-can-drink-ticket-vipfor-foreign",
-  "c": [
-   34.6745,
-   135.501
-  ],
-  "nota": "Finde es su noche. Extranjeros: 1.000¥ todo incluido antes de las 23:00. Hombres 22+. Barra libre por 1.000-2.000¥, muchísimos extranjeros, a 1 min del metro. El mejor relación precio/fiesta de Osaka.",
-  "fuerte": "Viernes y sábado",
-  "fuerteHor": "Vie-Sáb · 21:00-04:00"
- },
- {
-  "n": "PURE OSAKA",
-  "ciudad": "Osaka",
-  "zona": "Shinsaibashi",
+  "n": "BAIA SHIBUYA",
+  "ciudad": "Tokio",
+  "zona": "Shibuya (Udagawacho)",
   "rating": 8,
-  "musica": "Hip-hop",
-  "precio": "3.000¥ con barra libre incluida",
-  "aycd": true,
-  "hor": "22:00-5:00",
-  "web": "https://pure-osaka.com/",
+  "musica": "Hip-hop, latino, open format",
+  "precio": "V-S ¥2,000-4,000 (según evento) · L-J ¥1,500 (secondary, 1 drink)",
+  "aycd": null,
+  "hor": "23:00-05:00 (jueves-domingo)",
+  "web": "https://baiatokyo.com/",
   "c": [
-   34.6725,
-   135.5015
+   35.661716,
+   139.69902
   ],
-  "nota": "Sábado BLAST (hip-hop), barra libre en finde. Entrada + barra libre por 3.000¥. Hip-hop puro; a veces está hasta arriba y a veces muerto.",
+  "nota": "B1 a 4F con azotea y sonido Void; solo abre de jueves a domingo, encaja para una noche de hip-hop/latino. A pie 54 min / taxi 16 min (~¥1900). 20+.",
   "fuerte": "Sábado",
-  "fuerteHor": "Sáb BLAST · 22:00-05:00"
+  "fuerteHor": "23:00-05:00 (jueves-domingo)",
+  "nicho": false
  },
  {
-  "n": "VOYAGER STAND OSAKA",
-  "ciudad": "Osaka",
-  "zona": "Dotonbori",
-  "rating": 7,
-  "musica": "Comercial + internacional",
-  "precio": "~1.100-2.000¥ con barra libre con ticket (normal 3.300¥)",
-  "aycd": true,
-  "hor": "21:30-2:00",
-  "web": "https://www.meetup.com/ja-jp/welcomejapan/events/lpcrxtyjcjbdc",
-  "c": [
-   34.6685,
-   135.5015
-  ],
-  "nota": "Noche fuerte el finde. Fiestas de intercambio con extranjeros; barra libre barata si pillas el ticket online.",
-  "fuerte": "Viernes y sábado",
-  "fuerteHor": "Vie-Sáb"
- },
- {
-  "n": "OWL OSAKA",
-  "ciudad": "Osaka",
-  "zona": "Umeda",
-  "rating": 7,
-  "musica": "EDM, house y hip-hop",
-  "precio": "2.000-3.500¥ (sin barra libre)",
-  "aycd": false,
-  "hor": "22:00-4:00",
-  "web": "https://owl-osaka.com/",
-  "c": [
-   34.7,
-   135.496
-  ],
-  "nota": "Sábado es su noche. Ojo: 21+ estricto. El más grande de Osaka, pero sin barra libre. Principales DJs.",
-  "fuerte": "Sábado",
-  "fuerteHor": "Sáb · 20:00-05:00"
- },
- {
-  "n": "KITSUNE KYOTO",
-  "ciudad": "Kioto",
-  "zona": "Kiyamachi",
+  "n": "ATOM TOKYO",
+  "ciudad": "Tokio",
+  "zona": "Shibuya (Maruyamacho)",
   "rating": 8,
-  "musica": "Comercial/EDM",
-  "precio": "Entrada + 2 bebidas: 1.000¥ entre semana · 1.500¥ fin de semana",
-  "aycd": true,
-  "hor": "22:00-5:00",
-  "web": "https://www.getyourguide.com/kyoto-l96826/kyoto-kitsune-nightclub-admission-ticket-with-2-drinks-t974724",
+  "musica": "All mix: EDM, pop, hip-hop",
+  "precio": "V-S ¥1,900 (22-23h) / ¥4,900 (desde 23h), 1 drink · L-J ¥900 (22-23:30) / ¥2,900 (desde 23:30), 1 drink",
+  "aycd": null,
+  "hor": "22:00-04:30",
+  "web": "https://atomshibuya.com/",
   "c": [
-   35.005,
-   135.771
+   35.658386,
+   139.695435
   ],
-  "nota": "Kioto: finde es cuando hay gente. Entre semana, muerto. Lo más barato y comercial de Kioto; 2 bebidas incluidas.",
+  "nota": "El ATOM original de Shibuya (3 plantas, ~800 de aforo); mismo edificio que HARLEM, así que podéis saltar de uno a otro. A pie 57 min / taxi 14 min (~¥1900). 20+.",
   "fuerte": "Viernes y sábado",
-  "fuerteHor": "Vie-Sáb"
+  "fuerteHor": "22:00-04:30",
+  "nicho": false
  },
  {
-  "n": "WORLD KYOTO",
-  "ciudad": "Kioto",
-  "zona": "Kawaramachi",
+  "n": "club asia",
+  "ciudad": "Tokio",
+  "zona": "Shibuya (Maruyamacho)",
+  "rating": 8,
+  "musica": "All mix: hip-hop, EDM, pop",
+  "precio": "V-S ¥3,000-3,500 (según evento) · L-J ¥2,000-3,000 (según evento)",
+  "aycd": null,
+  "hor": "22:00-04:30 (inferido; JNC da un dato erróneo)",
+  "web": "https://clubasia.jp/",
+  "c": [
+   35.658985,
+   139.695358
+  ],
+  "nota": "Veterano de Shibuya con 600 de aforo; el horario 22-24 que da JNC es erróneo, el cierre real es de madrugada (inferido 4:30). A pie 56 min / taxi 14 min (~¥1900). 20+.",
+  "fuerte": "Viernes y sábado",
+  "fuerteHor": "22:00-04:30 (inferido; JNC da un dato erróneo)",
+  "nicho": true
+ },
+ {
+  "n": "THE PINK TOKYO",
+  "ciudad": "Tokio",
+  "zona": "Shinjuku 3-chome",
   "rating": 7,
-  "musica": "House/techno + comercial por plantas",
-  "precio": "1.000-1.500¥ con 1 bebida (hombres)",
-  "aycd": false,
-  "hor": "22:00-5:00",
-  "web": "https://www.world-kyoto.com/",
+  "musica": "Hip-hop / all mix",
+  "precio": "V-S ¥3,500 (1 drink) · L-J ¥2,000 (1 drink)",
+  "aycd": null,
+  "hor": "22:00-04:30",
+  "web": "https://japan-nightclub.com/en/tokyo/thepinktokyo.html",
   "c": [
-   35.0035,
-   135.769
+   35.692554,
+   139.702423
   ],
-  "nota": "Kioto: finde. Entre semana, muerto. El clásico de Kioto, 1 min de Hankyu Kawaramachi.",
+  "nota": "Club de hip-hop de 300 personas a 5 min de Shinjuku Station; coordenada a nivel de manzana (GSI), no del portal exacto. A pie 24 min / taxi 8 min (~¥1100). 20+.",
   "fuerte": "Viernes y sábado",
-  "fuerteHor": "Vie-Sáb"
- },
- {
-  "n": "CLUB METRO",
-  "ciudad": "Kioto",
-  "zona": "Kawabata",
-  "rating": 5,
-  "musica": "Techno/underground (no comercial)",
-  "precio": "2.100-2.600¥ con 1 bebida",
-  "aycd": false,
-  "hor": "22:00-5:00",
-  "web": "https://www.metro-kyoto.jp/",
-  "c": [
-   35.013,
-   135.772
-  ],
-  "nota": "Underground: solo finde tiene ambiente. Histórico (1990), pero underground: aquí no suenan Anuel ni Bizarrap.",
-  "fuerte": "Viernes y sábado",
-  "fuerteHor": "Vie-Sáb"
+  "fuerteHor": "22:00-04:30",
+  "nicho": false
  }
 ];;
